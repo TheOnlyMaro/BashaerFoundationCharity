@@ -14,6 +14,7 @@ public class CategoryController {
     @FXML private TextField nameField;
     @FXML private TextField descField;
     @FXML private Button deleteButton;
+    @FXML private Label statusLabel;
 
     @FXML
     public void initialize() {
@@ -40,7 +41,8 @@ public class CategoryController {
         String desc = descField.getText();
 
         if (name != null && !name.trim().isEmpty()) {
-            CategoryDao.addCategory(name, desc);
+            boolean added = CategoryDao.addCategory(name.trim(), desc);
+            statusLabel.setText(added ? "Category added." : "Error: This category already exists.");
             nameField.clear();
             descField.clear();
             loadTableData(); // Refresh table
@@ -51,7 +53,8 @@ public class CategoryController {
     protected void handleDelete() {
         CategoryItem selected = categoryTable.getSelectionModel().getSelectedItem();
         if (selected != null && !selected.isProtected()) {
-            CategoryDao.deleteCategory(selected.getId());
+            boolean deleted = CategoryDao.deleteCategory(selected.getId());
+            statusLabel.setText(deleted ? "Category deleted." : "Error: This category is used by a donation or an event.");
             loadTableData(); // Refresh table
         }
     }

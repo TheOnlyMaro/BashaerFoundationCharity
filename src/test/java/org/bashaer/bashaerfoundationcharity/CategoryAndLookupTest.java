@@ -29,4 +29,14 @@ public class CategoryAndLookupTest {
         assertTrue(foundAnyAll, "Database must contain default 'Any/All' category.");
         assertTrue(foundOther, "Database must contain default 'Other' category.");
     }
+
+    @Test
+    public void testDuplicateNamesAreRejected() {
+        CategoryDao.getAllCategories(); // creates the table on first use
+        assertTrue(CategoryDao.addCategory("Test category", "test"));
+        assertFalse(CategoryDao.addCategory("Test category", "test"));
+
+        int id = CategoryDao.getAllCategories().getLast().getId();
+        assertTrue(CategoryDao.deleteCategory(id));
+    }
 }
