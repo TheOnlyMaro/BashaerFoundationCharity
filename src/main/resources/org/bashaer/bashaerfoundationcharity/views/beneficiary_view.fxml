@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+
+<VBox spacing="10.0" alignment="CENTER" xmlns:fx="http://javafx.com/fxml"
+      fx:controller="org.bashaer.bashaerfoundationcharity.controller.BeneficiaryController"
+      style="-fx-padding: 20;">
+
+    <Label text="Beneficiary Management" style="-fx-font-size: 16px; -fx-font-weight: bold;"/>
+    <Label fx:id="impactLabel" style="-fx-font-weight: bold; -fx-text-fill: #2b7a78;"/>
+
+    <TableView fx:id="beneficiaryTable" prefHeight="200">
+        <columns>
+            <TableColumn fx:id="nameCol" text="Name" prefWidth="140"/>
+            <TableColumn fx:id="contactCol" text="Contact" prefWidth="150"/>
+            <TableColumn fx:id="needsCol" text="Needs" prefWidth="180"/>
+            <TableColumn fx:id="progressCol" text="Progress" prefWidth="100"/>
+            <TableColumn fx:id="itemsCol" text="Items Received" prefWidth="120"/>
+        </columns>
+    </TableView>
+
+    <HBox spacing="10" alignment="CENTER">
+        <TextField fx:id="nameField" promptText="Name"/>
+        <TextField fx:id="contactField" promptText="Email or phone"/>
+        <TextField fx:id="needsField" promptText="Needs"/>
+        <Button text="Add" minWidth="50" onAction="#handleAdd" style="-fx-background-color: #2b7a78; -fx-text-fill: white;"/>
+        <Button text="Delete Selected" onAction="#handleDelete"/>
+    </HBox>
+
+    <HBox spacing="10" alignment="CENTER">
+        <TextField fx:id="itemField" promptText="Item given"/>
+        <TextField fx:id="quantityField" promptText="Quantity" prefWidth="80"/>
+        <Button text="Record Distribution" onAction="#handleDistribute" style="-fx-background-color: #3aafa9; -fx-text-fill: white;"/>
+        <ComboBox fx:id="progressCombo" promptText="Progress" prefWidth="120"/>
+        <Button text="Update Progress" onAction="#handleUpdateProgress" style="-fx-background-color: #3aafa9; -fx-text-fill: white;"/>
+    </HBox>
+
+    <Label fx:id="statusLabel" text=""/>
+</VBox>
