@@ -35,6 +35,11 @@
             <fx:include source="event_manager.fxml"/>
         </Tab>
 
+        <!-- Beneficiary Records, Distributions and Impact -->
+        <Tab text="Beneficiaries">
+            <fx:include source="beneficiary_view.fxml"/>
+        </Tab>
+
         <!-- Tab 3: Volunteer Notification Portal -->
         <Tab text="Volunteer Portal">
             <VBox spacing="10" alignment="TOP_CENTER" style="-fx-padding: 10;" VBox.vgrow="ALWAYS">
