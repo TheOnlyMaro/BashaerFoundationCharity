@@ -10,6 +10,8 @@ import org.bashaer.bashaerfoundationcharity.pattern.decorator.ProcessingFeeCover
 import org.bashaer.bashaerfoundationcharity.pattern.factory.DonationFactory;
 
 import java.sql.*;
+import java.util.ArrayList;
+import java.util.List;
 
 public class DonationDao {
 
@@ -124,14 +126,59 @@ public class DonationDao {
         }
     }
 
+    private static final String SELECT_DONATIONS =
+            "SELECT d.*, datetime(d.created_at, 'localtime') AS local_date, " +
+                    "GROUP_CONCAT(m.modifier_code) AS modifiers FROM donations d " +
+                    "LEFT JOIN donation_modifiers dm ON d.id = dm.donation_id " +
+                    "LEFT JOIN modifiers m ON dm.modifier_id = m.id ";
+
+    public static List<Donation> getAllDonations() {
+        initializeTables();
+        List<Donation> donations = new ArrayList<>();
+        Connection conn = DatabaseConnection.getInstance().getConnection();
+        try (Statement stmt = conn.createStatement();
+             ResultSet rs = stmt.executeQuery(SELECT_DONATIONS + "GROUP BY d.id")) {
+            while (rs.next()) {
+                donations.add(buildDonation(rs));
+            }
+        } catch (SQLException e) {
+            System.err.println("Failed to read donations: " + e.getMessage());
+        }
+        return donations;
+    }
+
+    public static void updateDonation(int id, double baseAmount, String category) {
+        Donation donation = fetchById(id);
+        if (donation == null) return;
+        donation.getBaseDonation().setAmount(baseAmount); // decorators then recalculate the final amount
+
+        String sql = "UPDATE donations SET base_amount = ?, amount = ?, category = ? WHERE id = ?";
+        Connection conn = DatabaseConnection.getInstance().getConnection();
+        try (PreparedStatement pstmt = conn.prepareStatement(sql)) {
+            pstmt.setDouble(1, baseAmount);
+            pstmt.setDouble(2, donation.getAmount());
+            pstmt.setString(3, category);
+            pstmt.setInt(4, id);
+            pstmt.executeUpdate();
+        } catch (SQLException e) {
+            System.err.println("Failed to update donation: " + e.getMessage());
+        }
+    }
+
+    public static void deleteDonation(int id) {
+        Connection conn = DatabaseConnection.getInstance().getConnection();
+        try (Statement stmt = conn.createStatement()) {
+            stmt.executeUpdate("DELETE FROM donation_modifiers WHERE donation_id = " + id);
+            stmt.executeUpdate("DELETE FROM donations WHERE id = " + id);
+        } catch (SQLException e) {
+            System.err.println("Failed to delete donation: " + e.getMessage());
+        }
+    }
+
     // Returns null if there is no donation with this id
     public static Donation fetchById(int id) {
         initializeTables();
-        String sql = "SELECT d.*, datetime(d.created_at, 'localtime') AS local_date, " +
-                "GROUP_CONCAT(m.modifier_code) AS modifiers FROM donations d " +
-                "LEFT JOIN donation_modifiers dm ON d.id = dm.donation_id " +
-                "LEFT JOIN modifiers m ON dm.modifier_id = m.id " +
-                "WHERE d.id = ? GROUP BY d.id";
+        String sql = SELECT_DONATIONS + "WHERE d.id = ? GROUP BY d.id";
         Connection conn = DatabaseConnection.getInstance().getConnection();
         try (PreparedStatement pstmt = conn.prepareStatement(sql)) {
             pstmt.setInt(1, id);

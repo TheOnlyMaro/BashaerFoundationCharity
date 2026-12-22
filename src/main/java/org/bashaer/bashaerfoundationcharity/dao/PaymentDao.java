@@ -36,6 +36,15 @@ public class PaymentDao {
         }
     }
 
+    public static void deleteByDonation(int donationId) {
+        try (PreparedStatement pstmt = connect().prepareStatement("DELETE FROM payments WHERE donation_id = ?")) {
+            pstmt.setInt(1, donationId);
+            pstmt.executeUpdate();
+        } catch (SQLException e) {
+            System.err.println("Failed to delete payment: " + e.getMessage());
+        }
+    }
+
     // Returns null for in-kind donations and donations made before payments existed
     public static Payment findByDonation(int donationId) {
         try (PreparedStatement pstmt = connect().prepareStatement("SELECT * FROM payments WHERE donation_id = ?")) {
