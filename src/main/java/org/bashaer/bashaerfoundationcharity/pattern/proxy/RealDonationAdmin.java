@@ -1,6 +1,7 @@
 package org.bashaer.bashaerfoundationcharity.pattern.proxy;
 
 import org.bashaer.bashaerfoundationcharity.dao.DonationDao;
+import org.bashaer.bashaerfoundationcharity.dao.PaymentDao;
 import org.bashaer.bashaerfoundationcharity.model.Donation;
 
 import java.util.List;
@@ -15,5 +16,8 @@ public class RealDonationAdmin implements DonationAdmin {
     }
 
     @Override
-    public void deleteDonation(int id) { DonationDao.deleteDonation(id); }
+    public void deleteDonation(int id) {
+        PaymentDao.deleteByDonation(id);
+        DonationDao.deleteDonation(id);
+    }
 }
