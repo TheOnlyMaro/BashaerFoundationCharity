@@ -26,6 +26,6 @@
     </HBox>
 
     <!-- Button to Delete Data -->
-    <Button text="Delete Selected Category" onAction="#handleDelete" style="-fx-background-color: #e25555; -fx-text-fill: white;"/>
+    <Button fx:id="deleteButton" text="Delete Selected Category" onAction="#handleDelete" style="-fx-background-color: #e25555; -fx-text-fill: white;"/>
 
 </VBox>
