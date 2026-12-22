@@ -23,10 +23,13 @@ public class CategoryDao {
                     "allocated_budget REAL DEFAULT 0.0, " +
                     "created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP);");
 
-            // Seed permanent required categories
-            stmt.execute("INSERT OR IGNORE INTO donation_categories (name, description, status) VALUES " +
-                    "('Any/All', 'General unrestricted fund; acts as wildcard for reads and default destination', 'ACTIVE'), " +
-                    "('Other', 'Default placeholder for unclassified events and general contributions', 'ACTIVE');");
+            // Seed permanent required categories only if missing (INSERT OR IGNORE would still use up ids)
+            stmt.execute("INSERT INTO donation_categories (name, description) " +
+                    "SELECT 'Any/All', 'General unrestricted fund; acts as wildcard for reads and default destination' " +
+                    "WHERE NOT EXISTS (SELECT 1 FROM donation_categories WHERE name = 'Any/All');");
+            stmt.execute("INSERT INTO donation_categories (name, description) " +
+                    "SELECT 'Other', 'Default placeholder for unclassified events and general contributions' " +
+                    "WHERE NOT EXISTS (SELECT 1 FROM donation_categories WHERE name = 'Other');");
         } catch (SQLException e) {
             e.printStackTrace();
         }
