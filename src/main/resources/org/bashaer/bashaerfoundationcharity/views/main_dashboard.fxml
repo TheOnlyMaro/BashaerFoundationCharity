@@ -35,6 +35,11 @@
             <fx:include source="event_manager.fxml"/>
         </Tab>
 
+        <!-- Beneficiary Records, Distributions and Impact -->
+        <Tab text="Beneficiaries">
+            <fx:include source="beneficiary_view.fxml"/>
+        </Tab>
+
         <!-- Tab 3: Volunteer Notification Portal -->
         <Tab text="Volunteer Portal">
             <VBox spacing="10" alignment="TOP_CENTER" style="-fx-padding: 10;" VBox.vgrow="ALWAYS">
@@ -54,6 +59,11 @@
         <!-- Tab 4: CRUD Lookup Tables -->
         <Tab text="Category Management (CRUD)">
             <fx:include source="category_view.fxml"/>
+        </Tab>
+
+        <!-- Tab 5: Donations Administration (Proxy, Command, Iterator) -->
+        <Tab text="Admin">
+            <fx:include source="admin_view.fxml"/>
         </Tab>
 
     </TabPane>

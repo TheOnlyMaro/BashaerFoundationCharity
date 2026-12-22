@@ -86,7 +86,7 @@
                         <id>default-cli</id>
                         <configuration>
                             <mainClass>
-                                org.bashaer.bashaerfoundationcharity/org.bashaer.bashaerfoundationcharity.HelloApplication
+                                org.bashaer.bashaerfoundationcharity/org.bashaer.bashaerfoundationcharity.Main
                             </mainClass>
                             <launcher>app</launcher>
                             <jlinkZipName>app</jlinkZipName>

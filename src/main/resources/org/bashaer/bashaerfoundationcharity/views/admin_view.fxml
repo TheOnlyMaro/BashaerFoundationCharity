@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+
+<VBox spacing="10.0" alignment="CENTER" xmlns:fx="http://javafx.com/fxml"
+      fx:controller="org.bashaer.bashaerfoundationcharity.controller.AdminController"
+      style="-fx-padding: 20;">
+
+    <Label text="Donations Administration" style="-fx-font-size: 16px; -fx-font-weight: bold;"/>
+
+    <HBox spacing="10" alignment="CENTER">
+        <PasswordField fx:id="passwordField" promptText="Admin Password"/>
+        <Button text="Login" onAction="#handleLogin" style="-fx-background-color: #2b7a78; -fx-text-fill: white;"/>
+    </HBox>
+
+    <!-- Unlocked after login -->
+    <VBox fx:id="adminBox" spacing="10" alignment="CENTER" disable="true">
+        <TableView fx:id="donationTable" prefHeight="200">
+            <columns>
+                <TableColumn fx:id="idCol" text="ID" prefWidth="50"/>
+                <TableColumn fx:id="dateCol" text="Date" prefWidth="150"/>
+                <TableColumn fx:id="donorCol" text="Donor" prefWidth="150"/>
+                <TableColumn fx:id="typeCol" text="Type" prefWidth="130"/>
+                <TableColumn fx:id="categoryCol" text="Category" prefWidth="130"/>
+                <TableColumn fx:id="amountCol" text="Final Amount" prefWidth="110"/>
+            </columns>
+        </TableView>
+
+        <HBox spacing="10" alignment="CENTER">
+            <CheckBox fx:id="pendingOnlyCheckBox" text="Only in-kind awaiting approval" onAction="#loadDonations"/>
+            <Button text="Refresh" onAction="#loadDonations"/>
+        </HBox>
+
+        <HBox spacing="10" alignment="CENTER">
+            <TextField fx:id="amountField" promptText="Value before fees ($)"/>
+            <ComboBox fx:id="categoryCombo" promptText="Category" prefWidth="150"/>
+            <Button text="Update / Approve" onAction="#handleUpdate" style="-fx-background-color: #2b7a78; -fx-text-fill: white;"/>
+            <Button text="Delete" onAction="#handleDelete" style="-fx-background-color: #e25555; -fx-text-fill: white;"/>
+        </HBox>
+
+        <TextArea fx:id="logArea" promptText="Admin action log..." prefHeight="80" editable="false"/>
+    </VBox>
+
+    <Label fx:id="statusLabel" text=""/>
+</VBox>
