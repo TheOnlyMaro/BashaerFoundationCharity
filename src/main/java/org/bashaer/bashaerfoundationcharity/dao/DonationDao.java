@@ -52,10 +52,7 @@ public class DonationDao {
         }
 
         // 2. Unwrap Decorators to extract In-Kind metadata
-        Donation baseDonation = donation;
-        while (baseDonation instanceof DonationDecorator) {
-            baseDonation = ((DonationDecorator) baseDonation).getDecoratedDonation();
-        }
+        Donation baseDonation = donation.getBaseDonation();
 
         int donationId = -1;
         String itemDesc = null;
