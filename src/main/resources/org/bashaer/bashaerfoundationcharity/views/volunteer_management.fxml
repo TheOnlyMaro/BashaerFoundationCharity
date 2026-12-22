@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+
+<VBox spacing="10.0" alignment="CENTER" xmlns:fx="http://javafx.com/fxml"
+      fx:controller="org.bashaer.bashaerfoundationcharity.controller.VolunteerManagementController"
+      style="-fx-padding: 20;">
+
+    <Label text="Volunteer Management" style="-fx-font-size: 16px; -fx-font-weight: bold;"/>
+
+    <HBox spacing="10" alignment="CENTER">
+        <TextField fx:id="searchField" promptText="Skill or availability" onAction="#handleSearch"/>
+        <Button text="Search" onAction="#handleSearch"/>
+        <Button text="Delete Selected" onAction="#handleDelete"/>
+        <Button text="Certificate" onAction="#handleCertificate"/>
+    </HBox>
+
+    <TableView fx:id="volunteerTable" prefHeight="200">
+        <columns>
+            <TableColumn fx:id="nameCol" text="Name" prefWidth="140"/>
+            <TableColumn fx:id="contactCol" text="Contact" prefWidth="150"/>
+            <TableColumn fx:id="skillsCol" text="Skills" prefWidth="160"/>
+            <TableColumn fx:id="availabilityCol" text="Availability" prefWidth="130"/>
+            <TableColumn fx:id="hoursCol" text="Hours" prefWidth="70"/>
+        </columns>
+    </TableView>
+
+    <HBox spacing="10" alignment="CENTER">
+        <TextField fx:id="nameField" promptText="Name"/>
+        <TextField fx:id="contactField" promptText="Email or phone"/>
+        <TextField fx:id="skillsField" promptText="Skills"/>
+        <TextField fx:id="availabilityField" promptText="Availability (e.g. Fridays)"/>
+        <Button text="Add" minWidth="50" onAction="#handleAdd" style="-fx-background-color: #2b7a78; -fx-text-fill: white;"/>
+    </HBox>
+
+    <HBox spacing="10" alignment="CENTER">
+        <ComboBox fx:id="eventCombo" promptText="Select Event" prefWidth="200" onMouseClicked="#handleEventClick"/>
+        <Button text="Assign to Event" onAction="#handleAssign" style="-fx-background-color: #3aafa9; -fx-text-fill: white;"/>
+        <TextField fx:id="hoursField" promptText="Hours" prefWidth="70"/>
+        <Button text="Log Hours" onAction="#handleLogHours" style="-fx-background-color: #3aafa9; -fx-text-fill: white;"/>
+    </HBox>
+
+    <Label fx:id="statusLabel" text=""/>
+</VBox>

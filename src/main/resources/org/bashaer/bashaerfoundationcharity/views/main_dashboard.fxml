@@ -46,6 +46,11 @@
             </VBox>
         </Tab>
 
+        <!-- Volunteer Records, Assignments and Hours -->
+        <Tab text="Volunteer Management">
+            <fx:include source="volunteer_management.fxml"/>
+        </Tab>
+
         <!-- Tab 4: CRUD Lookup Tables -->
         <Tab text="Category Management (CRUD)">
             <fx:include source="category_view.fxml"/>
