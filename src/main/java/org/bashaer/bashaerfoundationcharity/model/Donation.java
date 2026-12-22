@@ -12,4 +12,5 @@ public abstract class Donation {
     public abstract String getDonationType();
     public double getAmount() { return amount; }
     public String getDonorName() { return donorName; }
+    public Donation getBaseDonation() { return this; } // decorators return the wrapped donation
 }
