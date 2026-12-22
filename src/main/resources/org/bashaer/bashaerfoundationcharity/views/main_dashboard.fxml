@@ -15,7 +15,7 @@
                 <Image url="@../images/logo.png" />
             </image>
         </ImageView>
-        <Label text="Bashaer Foundation Management System"
+        <Label text="Bashaer Foundation Charity Management System"
                style="-fx-text-fill: white; -fx-font-size: 18px; -fx-font-weight: bold;"/>
         <Region HBox.hgrow="ALWAYS" />
         <Button text="+ Spawn Volunteer Window" onAction="#handleOpenVolunteerPortal"
