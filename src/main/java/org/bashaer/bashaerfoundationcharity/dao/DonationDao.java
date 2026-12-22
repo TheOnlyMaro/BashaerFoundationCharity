@@ -7,16 +7,14 @@ import org.bashaer.bashaerfoundationcharity.pattern.decorator.AnonymousDonorDeco
 import org.bashaer.bashaerfoundationcharity.pattern.decorator.DonationDecorator;
 import org.bashaer.bashaerfoundationcharity.pattern.decorator.LogisticsFeeDecorator;
 import org.bashaer.bashaerfoundationcharity.pattern.decorator.ProcessingFeeCoveredDecorator;
+import org.bashaer.bashaerfoundationcharity.pattern.factory.DonationFactory;
 
 import java.sql.*;
 
 public class DonationDao {
 
-    public static void saveDonation(Donation donation, double baseAmount, String category) {
-        String insertDonationSQL = "INSERT INTO donations (donor_name, donation_type, category, base_amount, amount, item_description, quantity) VALUES (?, ?, ?, ?, ?, ?, ?)";
+    private static void initializeTables() {
         Connection conn = DatabaseConnection.getInstance().getConnection();
-
-        // 1. Initialize Schema with category column
         try (Statement stmt = conn.createStatement()) {
             stmt.execute("CREATE TABLE IF NOT EXISTS donations (" +
                     "id INTEGER PRIMARY KEY AUTOINCREMENT, " +
@@ -50,8 +48,15 @@ public class DonationDao {
         } catch (SQLException e) {
             e.printStackTrace();
         }
+    }
 
-        // 2. Unwrap Decorators to extract In-Kind metadata
+    public static int saveDonation(Donation donation, double baseAmount, String category) {
+        String insertDonationSQL = "INSERT INTO donations (donor_name, donation_type, category, base_amount, amount, item_description, quantity) VALUES (?, ?, ?, ?, ?, ?, ?)";
+        Connection conn = DatabaseConnection.getInstance().getConnection();
+
+        initializeTables();
+
+        // 1. Unwrap Decorators to extract In-Kind metadata
         Donation baseDonation = donation.getBaseDonation();
 
         int donationId = -1;
@@ -64,7 +69,7 @@ public class DonationDao {
             quantity = inKind.getQuantity();
         }
 
-        // 3. Insert Core Donation Record with Category
+        // 2. Insert Core Donation Record with Category
         try (PreparedStatement pstmt = conn.prepareStatement(insertDonationSQL, Statement.RETURN_GENERATED_KEYS)) {
             pstmt.setString(1, donation.getDonorName());
             pstmt.setString(2, donation.getDonationType());
@@ -83,15 +88,16 @@ public class DonationDao {
             System.out.println("Donation saved successfully under category: " + category);
         } catch (SQLException e) {
             System.err.println("Failed to save donation: " + e.getMessage());
-            return;
+            return -1;
         }
 
-        // 4. Link Applied Decorators in Junction Table
+        // 3. Link Applied Decorators in Junction Table
         if (donationId != -1) {
             checkAndLinkModifier(conn, donationId, donation, ProcessingFeeCoveredDecorator.class, "PROCESSING_FEE");
             checkAndLinkModifier(conn, donationId, donation, LogisticsFeeDecorator.class, "LOGISTICS_FEE");
             checkAndLinkModifier(conn, donationId, donation, AnonymousDonorDecorator.class, "ANONYMOUS");
         }
+        return donationId;
     }
 
     private static void checkAndLinkModifier(Connection conn, int donationId, Donation donation, Class<?> decoratorClass, String code) {
@@ -116,6 +122,41 @@ public class DonationDao {
                 e.printStackTrace();
             }
         }
+    }
+
+    // Returns null if there is no donation with this id
+    public static Donation fetchById(int id) {
+        initializeTables();
+        String sql = "SELECT d.*, datetime(d.created_at, 'localtime') AS local_date, " +
+                "GROUP_CONCAT(m.modifier_code) AS modifiers FROM donations d " +
+                "LEFT JOIN donation_modifiers dm ON d.id = dm.donation_id " +
+                "LEFT JOIN modifiers m ON dm.modifier_id = m.id " +
+                "WHERE d.id = ? GROUP BY d.id";
+        Connection conn = DatabaseConnection.getInstance().getConnection();
+        try (PreparedStatement pstmt = conn.prepareStatement(sql)) {
+            pstmt.setInt(1, id);
+            try (ResultSet rs = pstmt.executeQuery()) {
+                return rs.next() ? buildDonation(rs) : null;
+            }
+        } catch (SQLException e) {
+            System.err.println("Failed to fetch donation: " + e.getMessage());
+            return null;
+        }
+    }
+
+    // Rebuilds the donation object and its decorators from a stored row
+    private static Donation buildDonation(ResultSet rs) throws SQLException {
+        String type = "Monetary Funds".equals(rs.getString("donation_type")) ? "monetary" : "inkind";
+        Donation donation = DonationFactory.createDonation(type, rs.getDouble("base_amount"),
+                rs.getString("donor_name"), rs.getString("item_description"), rs.getInt("quantity"));
+        donation.setAmount(rs.getDouble("base_amount"));
+        donation.setRecordInfo(rs.getInt("id"), rs.getString("category"), rs.getString("local_date"));
+
+        String modifiers = rs.getString("modifiers") == null ? "" : rs.getString("modifiers");
+        if (modifiers.contains("ANONYMOUS")) donation = new AnonymousDonorDecorator(donation);
+        if (modifiers.contains("PROCESSING_FEE")) donation = new ProcessingFeeCoveredDecorator(donation);
+        if (modifiers.contains("LOGISTICS_FEE")) donation = new LogisticsFeeDecorator(donation);
+        return donation;
     }
 
     public static void readDonations() {
