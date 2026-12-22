@@ -79,6 +79,8 @@ public class EventManagerController {
         loadEvents();
         statusLabel.setText("Status updated to " + newStatus);
 
-        EventSubjectManager.broadcast(selected.getCategory(), "Event '" + selected.getTitle() + "' status changed to: " + newStatus);
+        String message = "Event '" + selected.getTitle() + "' status changed to: " + newStatus;
+        EventSubjectManager.broadcast(selected.getCategory(), message);
+        EventSubjectManager.getEventSubject(selected.getId()).triggerUpdate(message);
     }
 }
