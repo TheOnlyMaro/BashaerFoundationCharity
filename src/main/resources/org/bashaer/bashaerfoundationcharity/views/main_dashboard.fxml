@@ -56,6 +56,11 @@
             <fx:include source="volunteer_management.fxml"/>
         </Tab>
 
+        <!-- Email, SMS and Social Media Messages -->
+        <Tab text="Messages">
+            <fx:include source="message_view.fxml"/>
+        </Tab>
+
         <!-- Tab 4: CRUD Lookup Tables -->
         <Tab text="Category Management (CRUD)">
             <fx:include source="category_view.fxml"/>
