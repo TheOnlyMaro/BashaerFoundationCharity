@@ -13,4 +13,9 @@ public abstract class DonationDecorator extends Donation {
     public Donation getDecoratedDonation() {
         return decoratedDonation;
     }
+
+    @Override
+    public Donation getBaseDonation() {
+        return decoratedDonation.getBaseDonation();
+    }
 }

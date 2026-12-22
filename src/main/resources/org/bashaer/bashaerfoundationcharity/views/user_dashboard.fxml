@@ -37,6 +37,12 @@
     <Button text="Submit &amp; Save Donation" onAction="#handleSubmitDonation"
             style="-fx-background-color: #2b7a78; -fx-text-fill: white; -fx-font-weight: bold;"/>
 
+    <!-- Fetch the receipt of an earlier donation -->
+    <HBox spacing="10" alignment="CENTER">
+        <TextField fx:id="donationIdField" promptText="Donation ID"/>
+        <Button text="Fetch Old Receipt" onAction="#handleFetchReceipt" style="-fx-background-color: #3aafa9; -fx-text-fill: white;"/>
+    </HBox>
+
     <!-- Status & Receipt Preview -->
     <Label fx:id="statusLabel" text="" style="-fx-font-weight: bold; -fx-text-fill: #2b7a78;"/>
     <TextArea fx:id="receiptArea" promptText="Generated receipt preview..." prefHeight="120" editable="false"/>
