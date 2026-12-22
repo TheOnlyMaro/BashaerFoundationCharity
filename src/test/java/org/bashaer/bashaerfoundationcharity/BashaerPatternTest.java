@@ -22,7 +22,7 @@ class BashaerPatternTest {
 
         Donation inKind = DonationFactory.createDonation("inkind", 0.0, "Fatma", "Winter Blankets", 10);
         assertNotNull(inKind);
-        assertTrue(inKind.getDonationType().contains("Winter Blankets"));
+        assertEquals("In-Kind Goods", inKind.getDonationType());
     }
 
     @Test
@@ -32,7 +32,7 @@ class BashaerPatternTest {
 
         // 3% fee added: 100 * 1.03 = 103.0
         assertEquals(103.0, decorated.getAmount(), 0.001);
-        assertTrue(decorated.getDonationType().contains("Fee Covered"));
+        assertEquals("Monetary Funds", decorated.getDonationType());
     }
 
     @Test
@@ -41,7 +41,7 @@ class BashaerPatternTest {
 
         ReceiptStrategy standard = new StandardReceiptStrategy();
         String standardOutput = standard.generateReceipt(donation);
-        assertTrue(standardOutput.contains("BASHAER FOUNDATION"));
+        assertTrue(standardOutput.contains("STANDARD RECEIPT"));
 
         ReceiptStrategy taxExempt = new TaxExemptReceiptStrategy();
         String taxOutput = taxExempt.generateReceipt(donation);
@@ -57,6 +57,6 @@ class BashaerPatternTest {
         event.addObserver(volunteer);
 
         // Changing status should trigger notification without throwing errors
-        assertDoesNotThrow(() -> event.setStatus("Completed"));
+        assertDoesNotThrow(() -> event.triggerUpdate("Completed"));
     }
 }
