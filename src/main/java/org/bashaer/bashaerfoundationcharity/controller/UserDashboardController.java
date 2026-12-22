@@ -3,13 +3,9 @@ package org.bashaer.bashaerfoundationcharity.controller;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import javafx.scene.layout.VBox;
-import org.bashaer.bashaerfoundationcharity.dao.DonationDao;
 import org.bashaer.bashaerfoundationcharity.dao.CategoryDao;
 import org.bashaer.bashaerfoundationcharity.model.*;
-import org.bashaer.bashaerfoundationcharity.pattern.decorator.AnonymousDonorDecorator;
-import org.bashaer.bashaerfoundationcharity.pattern.decorator.LogisticsFeeDecorator;
-import org.bashaer.bashaerfoundationcharity.pattern.decorator.ProcessingFeeCoveredDecorator;
-import org.bashaer.bashaerfoundationcharity.pattern.factory.DonationFactory;
+import org.bashaer.bashaerfoundationcharity.pattern.facade.DonationFacade;
 import org.bashaer.bashaerfoundationcharity.pattern.strategy.ReceiptStrategy;
 import org.bashaer.bashaerfoundationcharity.pattern.strategy.StandardReceiptStrategy;
 import org.bashaer.bashaerfoundationcharity.pattern.strategy.TaxExemptReceiptStrategy;
@@ -31,6 +27,9 @@ public class UserDashboardController {
     @FXML private ComboBox<String> receiptStrategyCombo;
     @FXML private Label statusLabel;
     @FXML private TextArea receiptArea;
+    @FXML private TextField donationIdField;
+
+    private final DonationFacade donationFacade = new DonationFacade();
 
     @FXML
     public void initialize() {
@@ -100,42 +99,30 @@ public class UserDashboardController {
             }
 
             double baseAmount = 0.0;
-            Donation donation;
+            String desc = null;
+            int qty = 1;
+            boolean coverFee;
 
             if ("InKind".equals(type)) {
-                String desc = itemDescriptionField.getText();
-                int qty = 1;
+                desc = itemDescriptionField.getText();
                 try {
                     qty = Integer.parseInt(quantityField.getText());
                 } catch (NumberFormatException ignored) {}
-
-                donation = DonationFactory.createDonation("inkind", 0.0, name, desc != null ? desc : "General Items", qty);
+                coverFee = logisticsFeeCheckBox.isSelected();
             } else {
                 baseAmount = Double.parseDouble(amountField.getText());
-                donation = DonationFactory.createDonation("monetary", baseAmount, name, null, 1);
+                coverFee = processingFeeCheckBox.isSelected();
             }
 
-            // Decorators
-            if (anonymousCheckBox.isSelected()) {
-                donation = new AnonymousDonorDecorator(donation);
-            }
-            if ("Monetary".equals(type) && processingFeeCheckBox.isSelected()) {
-                donation = new ProcessingFeeCoveredDecorator(donation);
-            } else if ("InKind".equals(type) && logisticsFeeCheckBox.isSelected()) {
-                donation = new LogisticsFeeDecorator(donation);
+            int donationId = donationFacade.submitDonation(type, baseAmount, name, desc, qty, category,
+                    anonymousCheckBox.isSelected(), coverFee);
+            if (donationId == -1) {
+                statusLabel.setText("Error: Donation could not be saved.");
+                return;
             }
 
-            ReceiptStrategy strategy = "Tax-Exempt Official Receipt".equals(receiptStrategyCombo.getValue())
-                    ? new TaxExemptReceiptStrategy()
-                    : new StandardReceiptStrategy();
-
-            String receiptOutput = strategy.generateReceipt(donation);
-
-            // Database Persistence with Category
-            DonationDao.saveDonation(donation, baseAmount, category);
-
-            statusLabel.setText("Success! Saved to database under category: " + category);
-            receiptArea.setText(receiptOutput);
+            statusLabel.setText("Success! Saved as donation #" + donationId + " under category: " + category);
+            receiptArea.setText(donationFacade.getReceipt(donationId, selectedReceiptStrategy()));
 
         } catch (NumberFormatException e) {
             statusLabel.setText("Error: Monetary amount must be a valid number.");
@@ -143,5 +130,24 @@ public class UserDashboardController {
             statusLabel.setText("Error: " + e.getMessage());
             e.printStackTrace();
         }
+    }
+
+    // Regenerates the receipt of any stored donation in the selected format
+    @FXML
+    protected void handleFetchReceipt() {
+        try {
+            int id = Integer.parseInt(donationIdField.getText().trim());
+            String receipt = donationFacade.getReceipt(id, selectedReceiptStrategy());
+            receiptArea.setText(receipt == null ? "" : receipt);
+            statusLabel.setText(receipt == null ? "No donation found with ID " + id : "Receipt for donation #" + id);
+        } catch (NumberFormatException e) {
+            statusLabel.setText("Error: Donation ID must be a number.");
+        }
+    }
+
+    private ReceiptStrategy selectedReceiptStrategy() {
+        return "Tax-Exempt Official Receipt".equals(receiptStrategyCombo.getValue())
+                ? new TaxExemptReceiptStrategy()
+                : new StandardReceiptStrategy();
     }
 }

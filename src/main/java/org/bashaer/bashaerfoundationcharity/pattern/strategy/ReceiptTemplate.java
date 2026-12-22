@@ -3,9 +3,6 @@ package org.bashaer.bashaerfoundationcharity.pattern.strategy;
 import org.bashaer.bashaerfoundationcharity.model.Donation;
 import org.bashaer.bashaerfoundationcharity.model.InKindDonation;
 
-import java.time.LocalDateTime;
-import java.time.format.DateTimeFormatter;
-
 // Template Method: fixed receipt layout, subclasses only supply the header and footer
 public abstract class ReceiptTemplate implements ReceiptStrategy {
 
@@ -13,9 +10,11 @@ public abstract class ReceiptTemplate implements ReceiptStrategy {
     public final String generateReceipt(Donation donation) {
         StringBuilder receipt = new StringBuilder(header());
 
-        addLine(receipt, "Date", LocalDateTime.now().format(DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss")));
+        addLine(receipt, "Donation ID", donation.getId() == 0 ? null : String.valueOf(donation.getId()));
+        addLine(receipt, "Date", donation.getDate());
         addLine(receipt, "Donor Name", donation.getDonorName());
         addLine(receipt, "Donation Type", donation.getDonationType());
+        addLine(receipt, "Category", donation.getCategory());
         if (donation.getBaseDonation() instanceof InKindDonation inKind) {
             addLine(receipt, "Item Description", inKind.getItemDescription());
             addLine(receipt, "Quantity", String.valueOf(inKind.getQuantity()));
