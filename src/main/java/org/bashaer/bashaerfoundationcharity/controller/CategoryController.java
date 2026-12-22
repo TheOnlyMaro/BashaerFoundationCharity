@@ -13,6 +13,7 @@ public class CategoryController {
     @FXML private TableColumn<CategoryItem, String> colDesc;
     @FXML private TextField nameField;
     @FXML private TextField descField;
+    @FXML private Button deleteButton;
 
     @FXML
     public void initialize() {
@@ -20,6 +21,11 @@ public class CategoryController {
         colId.setCellValueFactory(new PropertyValueFactory<>("id"));
         colName.setCellValueFactory(new PropertyValueFactory<>("name"));
         colDesc.setCellValueFactory(new PropertyValueFactory<>("description"));
+
+        // Delete is only clickable when a non-protected category is selected
+        deleteButton.setDisable(true);
+        categoryTable.getSelectionModel().selectedItemProperty().addListener((obs, oldVal, newVal) ->
+                deleteButton.setDisable(newVal == null || newVal.isProtected()));
 
         loadTableData();
     }
@@ -44,7 +50,7 @@ public class CategoryController {
     @FXML
     protected void handleDelete() {
         CategoryItem selected = categoryTable.getSelectionModel().getSelectedItem();
-        if (selected != null) {
+        if (selected != null && !selected.isProtected()) {
             CategoryDao.deleteCategory(selected.getId());
             loadTableData(); // Refresh table
         }
