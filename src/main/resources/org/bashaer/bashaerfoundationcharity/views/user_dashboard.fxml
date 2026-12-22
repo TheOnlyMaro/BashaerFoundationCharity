@@ -20,6 +20,12 @@
     <!-- Value/Amount Field (Hidden by default until Monetary is chosen) -->
     <TextField fx:id="amountField" promptText="Monetary Value ($)" visible="false" managed="false"/>
 
+    <!-- Payment Fields (Monetary only) -->
+    <VBox fx:id="paymentBox" spacing="10" managed="false" visible="false">
+        <ComboBox fx:id="paymentMethodCombo" prefWidth="300"/>
+        <TextField fx:id="paymentDetailsField" promptText="Card number (Online) or cheque number (Cheque)"/>
+    </VBox>
+
     <!-- Conditional In-Kind Fields -->
     <VBox fx:id="inKindBox" spacing="10" managed="false" visible="false">
         <TextField fx:id="itemDescriptionField" promptText="Item Description (e.g., Winter Blankets)"/>

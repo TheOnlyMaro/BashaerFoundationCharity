@@ -11,6 +11,11 @@ public class EventSubjectManager {
         return subjects.get(category);
     }
 
+    // Subject for a single event, separate from the category subjects
+    public static EventSubject getEventSubject(int eventId) {
+        return getSubject("event#" + eventId);
+    }
+
     public static void broadcast(String category, String message) {
         // 1. Notify subscribers of the specific category
         getSubject(category).triggerUpdate(message);

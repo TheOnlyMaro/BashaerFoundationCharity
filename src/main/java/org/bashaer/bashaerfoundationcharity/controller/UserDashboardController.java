@@ -5,6 +5,9 @@ import javafx.scene.control.*;
 import javafx.scene.layout.VBox;
 import org.bashaer.bashaerfoundationcharity.dao.CategoryDao;
 import org.bashaer.bashaerfoundationcharity.model.*;
+import org.bashaer.bashaerfoundationcharity.pattern.adapter.ChequePaymentAdapter;
+import org.bashaer.bashaerfoundationcharity.pattern.adapter.OnlinePaymentAdapter;
+import org.bashaer.bashaerfoundationcharity.pattern.adapter.PaymentProcessor;
 import org.bashaer.bashaerfoundationcharity.pattern.facade.DonationFacade;
 import org.bashaer.bashaerfoundationcharity.pattern.strategy.ReceiptStrategy;
 import org.bashaer.bashaerfoundationcharity.pattern.strategy.StandardReceiptStrategy;
@@ -15,6 +18,10 @@ public class UserDashboardController {
     @FXML private TextField amountField;
     @FXML private ComboBox<String> donationTypeCombo;
     @FXML private ComboBox<String> categoryCombo;
+
+    @FXML private VBox paymentBox;
+    @FXML private ComboBox<String> paymentMethodCombo;
+    @FXML private TextField paymentDetailsField;
 
     @FXML private VBox inKindBox;
     @FXML private TextField itemDescriptionField;
@@ -36,6 +43,9 @@ public class UserDashboardController {
         donationTypeCombo.getItems().addAll("Monetary", "InKind");
         receiptStrategyCombo.getItems().addAll("Standard Receipt", "Tax-Exempt Official Receipt");
         receiptStrategyCombo.getSelectionModel().selectFirst();
+
+        paymentMethodCombo.getItems().addAll("Online", "Cheque");
+        paymentMethodCombo.getSelectionModel().selectFirst();
 
         // Load open categories from the DB Lookup DAO
         loadCategories();
@@ -62,6 +72,8 @@ public class UserDashboardController {
             // Show amount field ONLY when Monetary is chosen
             amountField.setVisible(isMonetary);
             amountField.setManaged(isMonetary);
+            paymentBox.setVisible(isMonetary);
+            paymentBox.setManaged(isMonetary);
 
             anonymousCheckBox.setVisible(isSelected);
             anonymousCheckBox.setManaged(isSelected);
@@ -102,6 +114,7 @@ public class UserDashboardController {
             String desc = null;
             int qty = 1;
             boolean coverFee;
+            PaymentProcessor processor = null;
 
             if ("InKind".equals(type)) {
                 desc = itemDescriptionField.getText();
@@ -112,10 +125,11 @@ public class UserDashboardController {
             } else {
                 baseAmount = Double.parseDouble(amountField.getText());
                 coverFee = processingFeeCheckBox.isSelected();
+                processor = "Cheque".equals(paymentMethodCombo.getValue()) ? new ChequePaymentAdapter() : new OnlinePaymentAdapter();
             }
 
             int donationId = donationFacade.submitDonation(type, baseAmount, name, desc, qty, category,
-                    anonymousCheckBox.isSelected(), coverFee);
+                    anonymousCheckBox.isSelected(), coverFee, processor, paymentDetailsField.getText());
             if (donationId == -1) {
                 statusLabel.setText("Error: Donation could not be saved.");
                 return;

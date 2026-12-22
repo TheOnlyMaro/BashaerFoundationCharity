@@ -8,6 +8,7 @@ import org.bashaer.bashaerfoundationcharity.dao.EventDao;
 import org.bashaer.bashaerfoundationcharity.dao.CategoryDao;
 import org.bashaer.bashaerfoundationcharity.model.CategoryItem;
 import org.bashaer.bashaerfoundationcharity.pattern.observer.EventSubjectManager;
+import org.bashaer.bashaerfoundationcharity.pattern.state.EventLifecycle;
 
 public class EventManagerController {
     @FXML private TableView<EventDao.EventRecord> eventTable;
@@ -28,7 +29,7 @@ public class EventManagerController {
         categoryCol.setCellValueFactory(new PropertyValueFactory<>("category"));
         statusCol.setCellValueFactory(new PropertyValueFactory<>("status"));
 
-        statusCombo.getItems().addAll("Upcoming", "Active", "Completed", "Cancelled");
+        statusCombo.getItems().addAll("Active", "Completed", "Cancelled");
         loadCategories();
         loadEvents();
     }
@@ -75,10 +76,19 @@ public class EventManagerController {
             return;
         }
 
+        try {
+            new EventLifecycle(selected.getStatus()).changeTo(newStatus);
+        } catch (IllegalStateException e) {
+            statusLabel.setText("Error: " + e.getMessage());
+            return;
+        }
+
         EventDao.updateEventStatus(selected.getId(), newStatus);
         loadEvents();
         statusLabel.setText("Status updated to " + newStatus);
 
-        EventSubjectManager.broadcast(selected.getCategory(), "Event '" + selected.getTitle() + "' status changed to: " + newStatus);
+        String message = "Event '" + selected.getTitle() + "' status changed to: " + newStatus;
+        EventSubjectManager.broadcast(selected.getCategory(), message);
+        EventSubjectManager.getEventSubject(selected.getId()).triggerUpdate(message);
     }
 }

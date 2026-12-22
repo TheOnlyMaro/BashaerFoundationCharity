@@ -86,5 +86,8 @@ public class EventDao {
         public String getTitle() { return title; }
         public String getCategory() { return category; }
         public String getStatus() { return status; }
+
+        @Override
+        public String toString() { return title + " [" + status + "]"; }
     }
 }

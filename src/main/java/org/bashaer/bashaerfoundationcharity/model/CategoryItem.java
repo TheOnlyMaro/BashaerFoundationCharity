@@ -24,4 +24,7 @@ public class CategoryItem {
 
     public String getDescription() { return description.get(); }
     public StringProperty descriptionProperty() { return description; }
+
+    // Default categories are used by the whole system and must never be deleted
+    public boolean isProtected() { return "Any/All".equals(getName()) || "Other".equals(getName()); }
 }
