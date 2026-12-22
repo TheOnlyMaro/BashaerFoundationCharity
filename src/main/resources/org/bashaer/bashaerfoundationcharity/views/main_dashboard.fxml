@@ -51,5 +51,10 @@
             <fx:include source="category_view.fxml"/>
         </Tab>
 
+        <!-- Tab 5: Donations Administration (Proxy, Command, Iterator) -->
+        <Tab text="Admin">
+            <fx:include source="admin_view.fxml"/>
+        </Tab>
+
     </TabPane>
 </VBox>
