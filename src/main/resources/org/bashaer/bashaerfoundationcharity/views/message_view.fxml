@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+
+<VBox spacing="10.0" alignment="CENTER" xmlns:fx="http://javafx.com/fxml"
+      fx:controller="org.bashaer.bashaerfoundationcharity.controller.MessageController"
+      style="-fx-padding: 20;">
+
+    <Label text="Messages" style="-fx-font-size: 16px; -fx-font-weight: bold;"/>
+
+    <HBox spacing="10" alignment="CENTER">
+        <ComboBox fx:id="channelCombo" prefWidth="130"/>
+        <ComboBox fx:id="recipientCombo" editable="true" promptText="Email, phone or page name" prefWidth="250" onShowing="#loadRecipients"/>
+        <Button text="Send" onAction="#handleSend" style="-fx-background-color: #2b7a78; -fx-text-fill: white;"/>
+    </HBox>
+
+    <TextArea fx:id="messageArea" promptText="Message" prefHeight="80"/>
+    <Label fx:id="statusLabel" text=""/>
+
+    <Label text="Sent Messages:" style="-fx-font-weight: bold;"/>
+    <ListView fx:id="historyList" prefHeight="180"/>
+</VBox>
