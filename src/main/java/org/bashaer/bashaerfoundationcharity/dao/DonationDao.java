@@ -15,7 +15,7 @@ import java.util.List;
 
 public class DonationDao {
 
-    private static void initializeTables() {
+    static void initializeTables() {
         Connection conn = DatabaseConnection.getInstance().getConnection();
         try (Statement stmt = conn.createStatement()) {
             stmt.execute("CREATE TABLE IF NOT EXISTS donations (" +

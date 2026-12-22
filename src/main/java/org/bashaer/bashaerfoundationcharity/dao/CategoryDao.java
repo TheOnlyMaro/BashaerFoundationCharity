@@ -49,26 +49,34 @@ public class CategoryDao {
         return list;
     }
 
-    public static void addCategory(String name, String description) {
+    // Returns false if the name is already taken
+    public static boolean addCategory(String name, String description) {
         String sql = "INSERT INTO donation_categories (name, description, status) VALUES (?, ?, 'ACTIVE')";
         Connection conn = DatabaseConnection.getInstance().getConnection();
         try (PreparedStatement pstmt = conn.prepareStatement(sql)) {
             pstmt.setString(1, name);
             pstmt.setString(2, description);
-            pstmt.executeUpdate();
+            return pstmt.executeUpdate() == 1;
         } catch (SQLException e) {
-            e.printStackTrace();
+            System.err.println("Failed to add category: " + e.getMessage());
+            return false;
         }
     }
 
-    public static void deleteCategory(int id) {
-        String sql = "DELETE FROM donation_categories WHERE id = ? AND name NOT IN ('Any/All', 'Other')";
+    // Returns false if the category is protected or still used by a donation or an event
+    public static boolean deleteCategory(int id) {
+        DonationDao.initializeTables();
+        EventDao.initializeEventTable();
+        String sql = "DELETE FROM donation_categories WHERE id = ? AND name NOT IN ('Any/All', 'Other') " +
+                "AND name NOT IN (SELECT category FROM events) " +
+                "AND NOT EXISTS (SELECT 1 FROM donations WHERE category = donation_categories.name)";
         Connection conn = DatabaseConnection.getInstance().getConnection();
         try (PreparedStatement pstmt = conn.prepareStatement(sql)) {
             pstmt.setInt(1, id);
-            pstmt.executeUpdate();
+            return pstmt.executeUpdate() == 1;
         } catch (SQLException e) {
-            e.printStackTrace();
+            System.err.println("Failed to delete category: " + e.getMessage());
+            return false;
         }
     }
 }

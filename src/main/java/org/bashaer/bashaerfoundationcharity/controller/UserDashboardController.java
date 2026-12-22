@@ -105,7 +105,7 @@ public class UserDashboardController {
             String type = donationTypeCombo.getValue();
             String category = categoryCombo.getValue();
 
-              if (!anonymousCheckBox.isSelected() && (name == null || name.trim().isEmpty())){
+              if (type == null || category == null || (!anonymousCheckBox.isSelected() && (name == null || name.trim().isEmpty()))) {
                 statusLabel.setText("Error: Please fill in all required fields (including Category).");
                 return;
             }

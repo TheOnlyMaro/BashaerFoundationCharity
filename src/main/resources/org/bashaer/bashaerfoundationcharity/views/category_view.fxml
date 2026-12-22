@@ -28,4 +28,6 @@
     <!-- Button to Delete Data -->
     <Button fx:id="deleteButton" text="Delete Selected Category" onAction="#handleDelete" style="-fx-background-color: #e25555; -fx-text-fill: white;"/>
 
+    <Label fx:id="statusLabel" text=""/>
+
 </VBox>
