@@ -37,9 +37,9 @@ public class MessageDao {
     public static List<String> getHistory() {
         List<String> history = new ArrayList<>();
         try (Statement stmt = connect().createStatement();
-             ResultSet rs = stmt.executeQuery("SELECT * FROM messages ORDER BY id DESC")) {
+             ResultSet rs = stmt.executeQuery("SELECT *, datetime(sent_at, 'localtime') AS local_time FROM messages ORDER BY id DESC")) {
             while (rs.next()) {
-                history.add(rs.getString("sent_at") + "  " + rs.getString("channel") + " to "
+                history.add(rs.getString("local_time") + "  " + rs.getString("channel") + " to "
                         + rs.getString("recipient") + ": " + rs.getString("body"));
             }
         } catch (SQLException e) {
