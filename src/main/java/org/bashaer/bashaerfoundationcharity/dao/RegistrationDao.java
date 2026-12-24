@@ -40,6 +40,15 @@ public class RegistrationDao {
         }
     }
 
+    public static void cancel(int registrationId) {
+        try (PreparedStatement pstmt = connect().prepareStatement("DELETE FROM registrations WHERE id = ?")) {
+            pstmt.setInt(1, registrationId);
+            pstmt.executeUpdate();
+        } catch (SQLException e) {
+            System.err.println("Failed to cancel registration: " + e.getMessage());
+        }
+    }
+
     public static List<Registration> findByEvent(int eventId) {
         List<Registration> registrations = new ArrayList<>();
         try (PreparedStatement pstmt = connect().prepareStatement("SELECT * FROM registrations WHERE event_id = ?")) {

@@ -23,6 +23,7 @@
         <TextField fx:id="nameField" promptText="Name"/>
         <TextField fx:id="contactField" promptText="Email or phone"/>
         <Button text="Register" onAction="#handleRegister" style="-fx-background-color: #2b7a78; -fx-text-fill: white;"/>
+        <Button text="Cancel Selected" onAction="#handleCancel"/>
     </HBox>
 
     <Label fx:id="statusLabel" text=""/>

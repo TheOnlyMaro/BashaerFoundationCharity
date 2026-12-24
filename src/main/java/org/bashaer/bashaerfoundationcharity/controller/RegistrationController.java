@@ -66,4 +66,16 @@ public class RegistrationController {
         loadRegistrations();
         statusLabel.setText(name + " is registered for " + event.getTitle() + ".");
     }
+
+    @FXML
+    protected void handleCancel() {
+        Registration selected = registrationTable.getSelectionModel().getSelectedItem();
+        if (selected == null) {
+            statusLabel.setText("Error: Select a registration first.");
+            return;
+        }
+        RegistrationDao.cancel(selected.id());
+        loadRegistrations();
+        statusLabel.setText("Registration of " + selected.name() + " cancelled.");
+    }
 }
