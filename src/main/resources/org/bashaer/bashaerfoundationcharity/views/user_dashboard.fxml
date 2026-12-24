@@ -51,6 +51,6 @@
 
     <!-- Status & Receipt Preview -->
     <Label fx:id="statusLabel" text="" style="-fx-font-weight: bold; -fx-text-fill: #2b7a78;"/>
-    <TextArea fx:id="receiptArea" promptText="Generated receipt preview..." prefHeight="120" editable="false" VBox.vgrow="ALWAYS"/>
+    <TextArea fx:id="receiptArea" promptText="Generated receipt preview..." prefHeight="120" minHeight="120" editable="false" VBox.vgrow="ALWAYS"/>
 
 </VBox>
