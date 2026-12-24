@@ -2,6 +2,7 @@ package org.bashaer.bashaerfoundationcharity;
 
 import org.bashaer.bashaerfoundationcharity.dao.RoleDao;
 import org.bashaer.bashaerfoundationcharity.model.Role;
+import org.bashaer.bashaerfoundationcharity.pattern.proxy.DonationAdminProxy;
 import org.junit.jupiter.api.Test;
 
 import java.io.IOException;
@@ -27,6 +28,16 @@ public class RoleTest {
         assertFalse(RoleDao.getTabs(role("Guest").id()).contains("Admin"));
         assertFalse(RoleDao.getTabs(role("Volunteer").id()).contains("Admin"));
         assertTrue(RoleDao.getTabs(role("Admin").id()).contains("Admin"));
+    }
+
+    @Test
+    public void testProxyLocksAgainAfterLogout() {
+        DonationAdminProxy admin = new DonationAdminProxy();
+        assertThrows(SecurityException.class, admin::getDonations);
+        assertTrue(admin.login("admin123"));
+        assertDoesNotThrow(admin::getDonations);
+        admin.logout();
+        assertThrows(SecurityException.class, admin::getDonations);
     }
 
     @Test

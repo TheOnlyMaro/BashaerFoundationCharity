@@ -18,6 +18,10 @@ public class MainDashboardController {
     private TabPane portalTabPane;
     @FXML
     private AdminController adminViewController;
+    @FXML
+    private VolunteerController volunteerViewController;
+
+    private DonationAdminProxy admin;
 
     @FXML
     public void initialize() {
@@ -28,7 +32,15 @@ public class MainDashboardController {
     public void open(Role role, DonationAdminProxy admin) {
         List<String> tabs = RoleDao.getTabs(role.id());
         portalTabPane.getTabs().removeIf(tab -> !tabs.contains(tab.getText()));
+        this.admin = admin;
         adminViewController.open(admin);
+    }
+
+    @FXML
+    protected void handleSwitchRole() throws IOException {
+        admin.logout();
+        volunteerViewController.unsubscribeAll();
+        portalTabPane.getScene().setRoot(FXMLLoader.load(getClass().getResource("/org/bashaer/bashaerfoundationcharity/views/login_view.fxml")));
     }
 
     @FXML
