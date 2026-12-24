@@ -42,7 +42,7 @@ public class LoginController {
         try {
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/org/bashaer/bashaerfoundationcharity/views/main_dashboard.fxml"));
             Parent dashboard = loader.load();
-            loader.<MainDashboardController>getController().open(role);
+            loader.<MainDashboardController>getController().open(role, admin);
             root.getScene().setRoot(dashboard);
         } catch (IOException e) {
             System.err.println("Failed to open the dashboard: " + e.getMessage());

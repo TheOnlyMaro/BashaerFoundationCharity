@@ -9,12 +9,7 @@
 
     <Label text="Donations Administration" style="-fx-font-size: 16px; -fx-font-weight: bold;"/>
 
-    <HBox spacing="10" alignment="CENTER">
-        <PasswordField fx:id="passwordField" promptText="Admin Password"/>
-        <Button text="Login" onAction="#handleLogin" style="-fx-background-color: #2b7a78; -fx-text-fill: white;"/>
-    </HBox>
-
-    <!-- Unlocked after login -->
+    <!-- Unlocked only for a logged in admin -->
     <VBox fx:id="adminBox" spacing="10" alignment="CENTER" disable="true">
         <TableView fx:id="donationTable" prefHeight="200">
             <columns>

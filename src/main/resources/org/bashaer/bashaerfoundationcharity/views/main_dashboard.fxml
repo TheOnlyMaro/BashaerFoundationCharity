@@ -75,7 +75,7 @@
 
         <!-- Tab 5: Donations Administration (Proxy, Command, Iterator) -->
         <Tab text="Admin">
-            <fx:include source="admin_view.fxml"/>
+            <fx:include fx:id="adminView" source="admin_view.fxml"/>
         </Tab>
 
     </TabPane>
