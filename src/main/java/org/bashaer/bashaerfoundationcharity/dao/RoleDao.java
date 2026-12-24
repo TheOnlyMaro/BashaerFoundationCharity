@@ -30,7 +30,7 @@ public class RoleDao {
                     "('Guest', 'Donor Portal'), ('Guest', 'Event Registration'), " +
                     "('Volunteer', 'Volunteer Portal'), ('Volunteer', 'Event Registration'), " +
                     "('Admin', 'Donor Portal'), ('Admin', 'Event Manager Portal'), ('Admin', 'Event Registration'), " +
-                    "('Admin', 'Beneficiaries'), ('Admin', 'Volunteer Portal'), ('Admin', 'Volunteer Management'), " +
+                    "('Admin', 'Attendance'), ('Admin', 'Beneficiaries'), ('Admin', 'Volunteer Portal'), ('Admin', 'Volunteer Management'), " +
                     "('Admin', 'Messages'), ('Admin', 'Category Management (CRUD)'), ('Admin', 'Admin')" +
                     ") d JOIN roles r ON r.name = d.column1 " +
                     "WHERE d.column2 NOT IN (SELECT tab FROM role_tabs);");

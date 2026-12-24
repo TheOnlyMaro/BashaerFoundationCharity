@@ -3,6 +3,7 @@ package org.bashaer.bashaerfoundationcharity.controller;
 import javafx.beans.property.SimpleStringProperty;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
+import org.bashaer.bashaerfoundationcharity.dao.AttendanceDao;
 import org.bashaer.bashaerfoundationcharity.dao.EventDao;
 import org.bashaer.bashaerfoundationcharity.dao.RegistrationDao;
 import org.bashaer.bashaerfoundationcharity.model.Registration;
@@ -72,6 +73,10 @@ public class RegistrationController {
         Registration selected = registrationTable.getSelectionModel().getSelectedItem();
         if (selected == null) {
             statusLabel.setText("Error: Select a registration first.");
+            return;
+        }
+        if (AttendanceDao.getCheckIns().containsKey(selected.id())) {
+            statusLabel.setText("Error: " + selected.name() + " has already attended.");
             return;
         }
         RegistrationDao.cancel(selected.id());

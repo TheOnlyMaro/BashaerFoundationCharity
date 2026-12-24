@@ -42,6 +42,11 @@
             <fx:include source="registration_view.fxml"/>
         </Tab>
 
+        <!-- Attendee Check-In -->
+        <Tab text="Attendance">
+            <fx:include source="attendance_view.fxml"/>
+        </Tab>
+
         <!-- Beneficiary Records, Distributions and Impact -->
         <Tab text="Beneficiaries">
             <fx:include source="beneficiary_view.fxml"/>
