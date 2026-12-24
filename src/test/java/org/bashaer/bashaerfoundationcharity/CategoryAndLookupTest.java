@@ -31,13 +31,15 @@ public class CategoryAndLookupTest {
     }
 
     @Test
-    public void testDuplicateNamesAreRejected() {
+    public void testCategoryCrud() {
         CategoryDao.getAllCategories(); // creates the table on first use
         assertTrue(CategoryDao.addCategory("Test category", "test"));
         assertFalse(CategoryDao.addCategory("Test category", "test"));
         assertFalse(CategoryDao.addCategory("test CATEGORY", "test"));
 
         int id = CategoryDao.getAllCategories().getLast().getId();
+        CategoryDao.updateDescription(id, "changed");
+        assertEquals("changed", CategoryDao.getAllCategories().getLast().getDescription());
         assertTrue(CategoryDao.deleteCategory(id));
     }
 }
