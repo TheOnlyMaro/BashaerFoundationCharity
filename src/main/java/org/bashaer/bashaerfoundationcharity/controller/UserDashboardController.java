@@ -141,6 +141,12 @@ public class UserDashboardController {
             statusLabel.setText("Success! Saved as donation #" + donationId + " under category: " + category);
             receiptArea.setText(donationFacade.getReceipt(donationId, selectedReceiptStrategy()));
 
+            // A second click must not save (and charge) the same donation again
+            amountField.clear();
+            paymentDetailsField.clear();
+            itemDescriptionField.clear();
+            quantityField.clear();
+
         } catch (NumberFormatException e) {
             statusLabel.setText("Error: Monetary amount must be a valid number.");
         } catch (Exception e) {
