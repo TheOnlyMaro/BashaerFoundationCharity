@@ -3,7 +3,9 @@ package org.bashaer.bashaerfoundationcharity.controller;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import org.bashaer.bashaerfoundationcharity.dao.BeneficiaryDao;
+import org.bashaer.bashaerfoundationcharity.dao.EventDao;
 import org.bashaer.bashaerfoundationcharity.dao.MessageDao;
+import org.bashaer.bashaerfoundationcharity.dao.RegistrationDao;
 import org.bashaer.bashaerfoundationcharity.dao.VolunteerDao;
 import org.bashaer.bashaerfoundationcharity.pattern.strategy.EmailStrategy;
 import org.bashaer.bashaerfoundationcharity.pattern.strategy.MessageStrategy;
@@ -32,6 +34,7 @@ public class MessageController {
         recipientCombo.getItems().clear();
         VolunteerDao.findVolunteers("").forEach(v -> addRecipient(v.contact()));
         BeneficiaryDao.getAllBeneficiaries().forEach(b -> addRecipient(b.contact()));
+        EventDao.getAllEvents().forEach(e -> RegistrationDao.findByEvent(e.getId()).forEach(r -> addRecipient(r.contact())));
         recipientCombo.getEditor().setText(typed);
     }
 
