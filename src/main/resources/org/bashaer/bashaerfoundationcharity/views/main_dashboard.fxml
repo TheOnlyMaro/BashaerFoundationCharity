@@ -37,6 +37,11 @@
             <fx:include source="event_manager.fxml"/>
         </Tab>
 
+        <!-- Attendee Registration -->
+        <Tab text="Event Registration">
+            <fx:include source="registration_view.fxml"/>
+        </Tab>
+
         <!-- Beneficiary Records, Distributions and Impact -->
         <Tab text="Beneficiaries">
             <fx:include source="beneficiary_view.fxml"/>
