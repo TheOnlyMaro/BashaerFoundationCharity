@@ -6,23 +6,41 @@ import javafx.scene.control.*;
 import org.bashaer.bashaerfoundationcharity.dao.AttendanceDao;
 import org.bashaer.bashaerfoundationcharity.dao.EventDao;
 import org.bashaer.bashaerfoundationcharity.dao.RegistrationDao;
+import org.bashaer.bashaerfoundationcharity.dao.TicketDao;
+import org.bashaer.bashaerfoundationcharity.model.Payment;
 import org.bashaer.bashaerfoundationcharity.model.Registration;
+import org.bashaer.bashaerfoundationcharity.model.TicketType;
+import org.bashaer.bashaerfoundationcharity.pattern.adapter.ChequePaymentAdapter;
+import org.bashaer.bashaerfoundationcharity.pattern.adapter.OnlinePaymentAdapter;
+import org.bashaer.bashaerfoundationcharity.pattern.adapter.PaymentProcessor;
 import org.bashaer.bashaerfoundationcharity.pattern.state.EventLifecycle;
+
+import java.util.Map;
 
 public class RegistrationController {
     @FXML private ComboBox<EventDao.EventRecord> eventCombo;
     @FXML private TableView<Registration> registrationTable;
     @FXML private TableColumn<Registration, String> nameCol;
     @FXML private TableColumn<Registration, String> contactCol;
+    @FXML private TableColumn<Registration, String> ticketCol;
     @FXML private TextField nameField;
     @FXML private TextField contactField;
+    @FXML private ComboBox<TicketType> ticketTypeCombo;
+    @FXML private ComboBox<String> paymentMethodCombo;
+    @FXML private TextField paymentDetailsField;
     @FXML private Label countLabel;
     @FXML private Label statusLabel;
+
+    private Map<Integer, String> tickets = Map.of();
 
     @FXML
     public void initialize() {
         nameCol.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().name()));
         contactCol.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().contact()));
+        ticketCol.setCellValueFactory(c -> new SimpleStringProperty(tickets.getOrDefault(c.getValue().id(), "")));
+        ticketTypeCombo.getItems().addAll(TicketDao.getTicketTypes());
+        paymentMethodCombo.getItems().addAll("Online", "Cheque");
+        paymentMethodCombo.getSelectionModel().selectFirst();
         loadEvents();
     }
 
@@ -40,7 +58,12 @@ public class RegistrationController {
     @FXML
     protected void loadRegistrations() {
         if (eventCombo.getValue() == null) return;
+        Registration selected = registrationTable.getSelectionModel().getSelectedItem();
+        tickets = TicketDao.getTickets();
         registrationTable.getItems().setAll(RegistrationDao.findByEvent(eventCombo.getValue().getId()));
+        if (registrationTable.getItems().contains(selected)) {
+            registrationTable.getSelectionModel().select(selected);
+        }
         countLabel.setText("Registered: " + registrationTable.getItems().size());
     }
 
@@ -79,8 +102,47 @@ public class RegistrationController {
             statusLabel.setText("Error: " + selected.name() + " has already attended.");
             return;
         }
+        if (tickets.containsKey(selected.id())) {
+            statusLabel.setText("Error: " + selected.name() + " already has a ticket.");
+            return;
+        }
         RegistrationDao.cancel(selected.id());
         loadRegistrations();
         statusLabel.setText("Registration of " + selected.name() + " cancelled.");
+    }
+
+    @FXML
+    protected void handleBuyTicket() {
+        Registration selected = registrationTable.getSelectionModel().getSelectedItem();
+        TicketType type = ticketTypeCombo.getValue();
+        if (selected == null || type == null) {
+            statusLabel.setText("Error: Select a registration and a ticket type.");
+            return;
+        }
+        loadEvents();
+        if (!new EventLifecycle(eventCombo.getValue().getStatus()).isRegistrationOpen()) {
+            statusLabel.setText("Error: Tickets are closed, this event is " + eventCombo.getValue().getStatus() + ".");
+            return;
+        }
+        loadRegistrations();
+        if (tickets.containsKey(selected.id())) {
+            statusLabel.setText("Error: " + selected.name() + " already has a ticket.");
+            return;
+        }
+
+        Payment payment = null;
+        if (type.price() > 0) {
+            PaymentProcessor processor = "Cheque".equals(paymentMethodCombo.getValue()) ? new ChequePaymentAdapter() : new OnlinePaymentAdapter();
+            try {
+                payment = processor.pay(type.price(), paymentDetailsField.getText());
+            } catch (IllegalArgumentException e) {
+                statusLabel.setText("Error: " + e.getMessage());
+                return;
+            }
+        }
+        TicketDao.saveTicket(selected.id(), type, payment);
+        paymentDetailsField.clear();
+        loadRegistrations();
+        statusLabel.setText(selected.name() + " has ticket " + tickets.get(selected.id()) + ".");
     }
 }
