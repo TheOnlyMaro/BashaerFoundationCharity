@@ -32,6 +32,7 @@ public class AdminController {
     @FXML private TextArea logArea;
 
     private final DonationAdminProxy admin = new DonationAdminProxy();
+    private AdminCommand lastCommand;
 
     @FXML
     public void initialize() {
@@ -89,7 +90,7 @@ public class AdminController {
                 statusLabel.setText("Error: Value must be more than 0 and not infinite.");
                 return;
             }
-            run(new UpdateDonationCommand(admin, selected.getId(), amount, categoryCombo.getValue()));
+            run(new UpdateDonationCommand(admin, selected, amount, categoryCombo.getValue()));
         } catch (NumberFormatException e) {
             statusLabel.setText("Error: Value must be a valid number.");
         }
@@ -105,8 +106,21 @@ public class AdminController {
         run(new DeleteDonationCommand(admin, selected.getId()));
     }
 
+    @FXML
+    protected void handleUndo() {
+        if (lastCommand == null || !lastCommand.undo()) {
+            statusLabel.setText("Error: There is no update to undo.");
+            return;
+        }
+        logArea.appendText("Undone: " + lastCommand.getDescription() + "\n");
+        statusLabel.setText("Last update undone.");
+        lastCommand = null;
+        loadDonations();
+    }
+
     private void run(AdminCommand command) {
         command.execute();
+        lastCommand = command;
         logArea.appendText(command.getDescription() + "\n");
         statusLabel.setText("Done.");
         loadDonations();

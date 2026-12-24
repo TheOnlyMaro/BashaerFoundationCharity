@@ -35,6 +35,9 @@ public class MainDashboardController {
             Stage stage = new Stage();
             stage.setTitle(title);
             stage.setScene(new Scene(root));
+            if (loader.getController() instanceof VolunteerController volunteer) {
+                stage.setOnHidden(e -> volunteer.unsubscribeAll());
+            }
             stage.show();
         } catch (IOException e) {
             System.err.println("Failed to open window [" + absoluteFxmlPath + "]: " + e.getMessage());

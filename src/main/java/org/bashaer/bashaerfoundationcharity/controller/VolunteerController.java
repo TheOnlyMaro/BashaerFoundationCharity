@@ -79,6 +79,38 @@ public class VolunteerController {
                 + " (current status: " + event.getStatus() + ")\n");
     }
 
+    @FXML
+    protected void handleUnsubscribe() {
+        String category = subscribeCategoryCombo.getValue();
+        if (category == null) {
+            notificationArea.appendText("System Error: Select a category.\n");
+            return;
+        }
+        unsubscribe(EventSubjectManager.getSubject(category), "category: " + category);
+    }
+
+    @FXML
+    protected void handleUnsubscribeEvent() {
+        EventDao.EventRecord event = subscribeEventCombo.getValue();
+        if (event == null) {
+            notificationArea.appendText("System Error: Select an event.\n");
+            return;
+        }
+        unsubscribe(EventSubjectManager.getEventSubject(event.getId()), "event: " + event.getTitle());
+    }
+
+    // Called when this window is closed, so its volunteers stop getting alerts
+    public void unsubscribeAll() {
+        observers.values().forEach(EventSubjectManager::unsubscribeFromAll);
+    }
+
+    private void unsubscribe(EventSubject subject, String target) {
+        int before = subject.countObservers();
+        subject.deleteObserver(observers.get(volunteerNameField.getText().trim()));
+        boolean removed = subject.countObservers() < before;
+        notificationArea.appendText((removed ? "Unsubscribed from " : "System Error: This name is not subscribed to ") + target + "\n");
+    }
+
     private VolunteerObserver getObserver(String name) {
         return observers.computeIfAbsent(name.trim(), n -> {
             VolunteerObserver observer = new VolunteerObserver(n);

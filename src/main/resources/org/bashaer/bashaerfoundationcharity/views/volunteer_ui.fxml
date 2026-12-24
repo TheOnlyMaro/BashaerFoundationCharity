@@ -14,11 +14,13 @@
     <HBox spacing="10" alignment="CENTER">
         <ComboBox fx:id="subscribeCategoryCombo" promptText="Select Category to Subscribe" prefWidth="200" onMouseClicked="#handleSubscribeCategoryClick"/>
         <Button text="Subscribe" onAction="#handleSubscribe" style="-fx-background-color: #2b7a78; -fx-text-fill: white;"/>
+        <Button text="Unsubscribe" onAction="#handleUnsubscribe"/>
     </HBox>
 
     <HBox spacing="10" alignment="CENTER">
         <ComboBox fx:id="subscribeEventCombo" promptText="Select Event to Subscribe" prefWidth="200" onMouseClicked="#handleSubscribeEventClick"/>
         <Button text="Subscribe" onAction="#handleSubscribeEvent" style="-fx-background-color: #2b7a78; -fx-text-fill: white;"/>
+        <Button text="Unsubscribe" onAction="#handleUnsubscribeEvent"/>
     </HBox>
 
     <Label text="Live Notification Log:" style="-fx-font-weight: bold;"/>

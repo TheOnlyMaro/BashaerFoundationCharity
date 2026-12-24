@@ -2,6 +2,7 @@ package org.bashaer.bashaerfoundationcharity.pattern.observer;
 
 import java.util.HashMap;
 import java.util.Map;
+import java.util.Observer;
 
 public class EventSubjectManager {
     private static final Map<String, EventSubject> subjects = new HashMap<>();
@@ -14,6 +15,10 @@ public class EventSubjectManager {
     // Subject for a single event, separate from the category subjects
     public static EventSubject getEventSubject(int eventId) {
         return getSubject("event#" + eventId);
+    }
+
+    public static synchronized void unsubscribeFromAll(Observer observer) {
+        subjects.values().forEach(subject -> subject.deleteObserver(observer));
     }
 
     public static void broadcast(String category, String message) {

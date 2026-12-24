@@ -36,6 +36,7 @@
             <TextField fx:id="amountField" promptText="Value before fees ($)"/>
             <ComboBox fx:id="categoryCombo" promptText="Category" prefWidth="150"/>
             <Button text="Update / Approve" onAction="#handleUpdate" style="-fx-background-color: #2b7a78; -fx-text-fill: white;"/>
+            <Button text="Undo Update" onAction="#handleUndo"/>
             <Button text="Delete" onAction="#handleDelete" style="-fx-background-color: #e25555; -fx-text-fill: white;"/>
         </HBox>
 

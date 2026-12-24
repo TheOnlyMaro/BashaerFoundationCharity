@@ -58,5 +58,8 @@ class BashaerPatternTest {
 
         // Changing status should trigger notification without throwing errors
         assertDoesNotThrow(() -> event.triggerUpdate("Completed"));
+
+        event.deleteObserver(volunteer);
+        assertEquals(0, event.countObservers());
     }
 }
