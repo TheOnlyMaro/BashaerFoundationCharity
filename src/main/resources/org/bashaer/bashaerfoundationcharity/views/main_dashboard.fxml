@@ -39,7 +39,7 @@
 
         <!-- Attendee Registration -->
         <Tab text="Event Registration">
-            <fx:include source="registration_view.fxml"/>
+            <fx:include fx:id="registrationView" source="registration_view.fxml"/>
         </Tab>
 
         <!-- Attendee Check-In -->
