@@ -22,5 +22,7 @@ public class EventLifecycle {
         };
     }
 
+    public boolean isRegistrationOpen() { return state.isRegistrationOpen(); }
+
     public String getStatus() { return state.getName(); }
 }

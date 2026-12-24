@@ -9,4 +9,7 @@ public class UpcomingState extends EventState {
 
     @Override
     public EventState cancel() { return new CancelledState(); }
+
+    @Override
+    public boolean isRegistrationOpen() { return true; }
 }

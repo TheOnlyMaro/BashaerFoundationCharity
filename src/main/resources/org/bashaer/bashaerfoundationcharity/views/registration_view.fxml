@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+
+<VBox spacing="10.0" alignment="CENTER" xmlns:fx="http://javafx.com/fxml"
+      fx:controller="org.bashaer.bashaerfoundationcharity.controller.RegistrationController"
+      style="-fx-padding: 20;">
+
+    <Label text="Event Registration" style="-fx-font-size: 16px; -fx-font-weight: bold;"/>
+
+    <ComboBox fx:id="eventCombo" promptText="Select Event" prefWidth="300" onShowing="#loadEvents" onAction="#loadRegistrations"/>
+    <Label fx:id="countLabel" style="-fx-font-weight: bold; -fx-text-fill: #2b7a78;"/>
+
+    <TableView fx:id="registrationTable" prefHeight="200">
+        <columns>
+            <TableColumn fx:id="nameCol" text="Name" prefWidth="250"/>
+            <TableColumn fx:id="contactCol" text="Contact" prefWidth="250"/>
+        </columns>
+    </TableView>
+
+    <HBox spacing="10" alignment="CENTER">
+        <TextField fx:id="nameField" promptText="Name"/>
+        <TextField fx:id="contactField" promptText="Email or phone"/>
+        <Button text="Register" onAction="#handleRegister" style="-fx-background-color: #2b7a78; -fx-text-fill: white;"/>
+        <Button text="Cancel Selected" onAction="#handleCancel"/>
+    </HBox>
+
+    <Label fx:id="statusLabel" text=""/>
+</VBox>
