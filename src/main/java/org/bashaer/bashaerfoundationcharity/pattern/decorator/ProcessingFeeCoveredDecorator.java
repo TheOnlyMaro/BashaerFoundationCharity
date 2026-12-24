@@ -9,8 +9,8 @@ public class ProcessingFeeCoveredDecorator extends DonationDecorator {
 
     @Override
     public double getAmount() {
-        // Adds a 3% processing fee coverage to the total donation amount
-        return decoratedDonation.getAmount() * 1.03;
+        // Adds a 3% processing fee coverage to the total donation amount, rounded to cents
+        return Math.round(decoratedDonation.getAmount() * 103) / 100.0;
     }
 
     @Override

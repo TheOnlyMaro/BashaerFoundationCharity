@@ -87,10 +87,7 @@ public class UserDashboardController {
     }
 
     private void loadCategories() {
-        categoryCombo.getItems().clear();
-        for (CategoryItem item : CategoryDao.getAllCategories()) {
-            categoryCombo.getItems().add(item.getName());
-        }
+        categoryCombo.getItems().setAll(CategoryDao.getAllCategories().stream().map(CategoryItem::getName).toList());
     }
 
     @FXML
@@ -118,12 +115,15 @@ public class UserDashboardController {
 
             if ("InKind".equals(type)) {
                 desc = itemDescriptionField.getText();
-                try {
-                    qty = Integer.parseInt(quantityField.getText());
-                } catch (NumberFormatException ignored) {}
+                if (desc.isBlank() || !quantityField.getText().matches("[1-9]\\d{0,8}")) {
+                    statusLabel.setText("Error: Enter an item description and a quantity.");
+                    return;
+                }
+                qty = Integer.parseInt(quantityField.getText());
                 coverFee = logisticsFeeCheckBox.isSelected();
             } else {
                 baseAmount = Double.parseDouble(amountField.getText());
+                if (Double.isInfinite(baseAmount)) throw new NumberFormatException();
                 coverFee = processingFeeCheckBox.isSelected();
                 processor = "Cheque".equals(paymentMethodCombo.getValue()) ? new ChequePaymentAdapter() : new OnlinePaymentAdapter();
             }
@@ -137,6 +137,12 @@ public class UserDashboardController {
 
             statusLabel.setText("Success! Saved as donation #" + donationId + " under category: " + category);
             receiptArea.setText(donationFacade.getReceipt(donationId, selectedReceiptStrategy()));
+
+            // A second click must not save (and charge) the same donation again
+            amountField.clear();
+            paymentDetailsField.clear();
+            itemDescriptionField.clear();
+            quantityField.clear();
 
         } catch (NumberFormatException e) {
             statusLabel.setText("Error: Monetary amount must be a valid number.");

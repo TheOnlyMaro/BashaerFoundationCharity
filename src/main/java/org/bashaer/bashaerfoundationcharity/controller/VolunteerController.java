@@ -9,13 +9,16 @@ import org.bashaer.bashaerfoundationcharity.pattern.observer.EventSubject;
 import org.bashaer.bashaerfoundationcharity.pattern.observer.EventSubjectManager;
 import org.bashaer.bashaerfoundationcharity.pattern.observer.VolunteerObserver;
 
+import java.util.HashMap;
+import java.util.Map;
+
 public class VolunteerController {
     @FXML private TextField volunteerNameField;
     @FXML private ComboBox<String> subscribeCategoryCombo;
     @FXML private ComboBox<EventDao.EventRecord> subscribeEventCombo;
     @FXML private TextArea notificationArea;
 
-    private VolunteerObserver observer;
+    private final Map<String, VolunteerObserver> observers = new HashMap<>(); // one per volunteer name
 
     @FXML
     public void initialize() {
@@ -34,14 +37,13 @@ public class VolunteerController {
     }
 
     private void loadEvents() {
+        int selected = subscribeEventCombo.getSelectionModel().getSelectedIndex();
         subscribeEventCombo.getItems().setAll(EventDao.getAllEvents());
+        subscribeEventCombo.getSelectionModel().select(selected); // same event with its current status
     }
 
     public void loadCategories() {
-        subscribeCategoryCombo.getItems().clear();
-        for (CategoryItem item : CategoryDao.getAllCategories()) {
-            subscribeCategoryCombo.getItems().add(item.getName());
-        }
+        subscribeCategoryCombo.getItems().setAll(CategoryDao.getAllCategories().stream().map(CategoryItem::getName).toList());
     }
 
     @FXML
@@ -54,16 +56,15 @@ public class VolunteerController {
             return;
         }
 
-        createObserverIfNeeded(name);
-
         EventSubject subject = EventSubjectManager.getSubject(category);
-        subject.addObserver(observer);
+        subject.addObserver(getObserver(name));
 
         notificationArea.appendText("Successfully subscribed to category: " + category + "\n");
     }
 
     @FXML
     protected void handleSubscribeEvent() {
+        loadEvents();
         String name = volunteerNameField.getText();
         EventDao.EventRecord event = subscribeEventCombo.getValue();
 
@@ -72,17 +73,17 @@ public class VolunteerController {
             return;
         }
 
-        createObserverIfNeeded(name);
-        EventSubjectManager.getEventSubject(event.getId()).addObserver(observer);
+        EventSubjectManager.getEventSubject(event.getId()).addObserver(getObserver(name));
 
         notificationArea.appendText("Successfully subscribed to event: " + event.getTitle()
                 + " (current status: " + event.getStatus() + ")\n");
     }
 
-    private void createObserverIfNeeded(String name) {
-        if (observer == null) {
-            observer = new VolunteerObserver(name);
+    private VolunteerObserver getObserver(String name) {
+        return observers.computeIfAbsent(name.trim(), n -> {
+            VolunteerObserver observer = new VolunteerObserver(n);
             observer.setUiCallback(msg -> notificationArea.appendText(msg + "\n"));
-        }
+            return observer;
+        });
     }
 }

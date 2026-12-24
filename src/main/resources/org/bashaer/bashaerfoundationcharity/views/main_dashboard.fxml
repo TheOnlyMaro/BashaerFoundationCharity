@@ -27,7 +27,9 @@
 
         <!-- Tab 1: Donor Control Panel -->
         <Tab text="Donor Portal">
-            <fx:include source="user_dashboard.fxml"/>
+            <ScrollPane fitToWidth="true" fitToHeight="true">
+                <fx:include source="user_dashboard.fxml"/>
+            </ScrollPane>
         </Tab>
 
         <!-- Tab 2: Event Manager Portal (Observer Pattern Demo) -->

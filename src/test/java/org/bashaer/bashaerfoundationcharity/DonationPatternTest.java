@@ -31,6 +31,9 @@ public class DonationPatternTest {
 
         // 100.0 * 1.03 = 103.0
         assertEquals(103.0, decorated.getAmount(), 0.001);
+
+        donation.setAmount(19.99); // 20.5897 is rounded to cents
+        assertEquals(20.59, decorated.getAmount());
         assertEquals("Monetary Funds", decorated.getDonationType());
     }
 

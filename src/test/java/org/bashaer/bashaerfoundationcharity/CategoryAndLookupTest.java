@@ -35,6 +35,7 @@ public class CategoryAndLookupTest {
         CategoryDao.getAllCategories(); // creates the table on first use
         assertTrue(CategoryDao.addCategory("Test category", "test"));
         assertFalse(CategoryDao.addCategory("Test category", "test"));
+        assertFalse(CategoryDao.addCategory("test CATEGORY", "test"));
 
         int id = CategoryDao.getAllCategories().getLast().getId();
         assertTrue(CategoryDao.deleteCategory(id));

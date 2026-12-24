@@ -66,10 +66,7 @@ public class AdminController {
 
     @FXML
     protected void loadDonations() {
-        categoryCombo.getItems().clear();
-        for (CategoryItem item : CategoryDao.getAllCategories()) {
-            categoryCombo.getItems().add(item.getName());
-        }
+        categoryCombo.getItems().setAll(CategoryDao.getAllCategories().stream().map(CategoryItem::getName).toList());
 
         DonationCollection donations = new DonationCollection(admin.getDonations());
         Iterator<Donation> iterator = pendingOnlyCheckBox.isSelected() ? donations.pendingIterator() : donations.iterator();
@@ -88,8 +85,8 @@ public class AdminController {
         }
         try {
             double amount = Double.parseDouble(amountField.getText());
-            if (!(amount > 0)) {
-                statusLabel.setText("Error: Value must be more than 0.");
+            if (!(amount > 0) || Double.isInfinite(amount)) {
+                statusLabel.setText("Error: Value must be more than 0 and not infinite.");
                 return;
             }
             run(new UpdateDonationCommand(admin, selected.getId(), amount, categoryCombo.getValue()));

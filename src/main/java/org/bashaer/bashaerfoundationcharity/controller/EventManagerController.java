@@ -40,10 +40,7 @@ public class EventManagerController {
     }
 
     private void loadCategories() {
-        categoryCombo.getItems().clear();
-        for (CategoryItem item : CategoryDao.getAllCategories()) {
-            categoryCombo.getItems().add(item.getName());
-        }
+        categoryCombo.getItems().setAll(CategoryDao.getAllCategories().stream().map(CategoryItem::getName).toList());
     }
 
     private void loadEvents() {
