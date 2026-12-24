@@ -99,6 +99,11 @@ public class VolunteerController {
         unsubscribe(EventSubjectManager.getEventSubject(event.getId()), "event: " + event.getTitle());
     }
 
+    // Called when this window is closed, so its volunteers stop getting alerts
+    public void unsubscribeAll() {
+        observers.values().forEach(EventSubjectManager::unsubscribeFromAll);
+    }
+
     private void unsubscribe(EventSubject subject, String target) {
         int before = subject.countObservers();
         subject.deleteObserver(observers.get(volunteerNameField.getText().trim()));
