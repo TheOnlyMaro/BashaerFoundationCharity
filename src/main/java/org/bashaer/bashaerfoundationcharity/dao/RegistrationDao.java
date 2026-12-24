@@ -51,7 +51,7 @@ public class RegistrationDao {
 
     public static List<Registration> findByEvent(int eventId) {
         List<Registration> registrations = new ArrayList<>();
-        try (PreparedStatement pstmt = connect().prepareStatement("SELECT * FROM registrations WHERE event_id = ?")) {
+        try (PreparedStatement pstmt = connect().prepareStatement("SELECT * FROM registrations WHERE event_id = ? ORDER BY id")) {
             pstmt.setInt(1, eventId);
             ResultSet rs = pstmt.executeQuery();
             while (rs.next()) {
