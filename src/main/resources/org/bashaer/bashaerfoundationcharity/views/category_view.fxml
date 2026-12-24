@@ -25,8 +25,11 @@
         <Button text="Add Category" onAction="#handleAdd" style="-fx-background-color: #2b7a78; -fx-text-fill: white;"/>
     </HBox>
 
-    <!-- Button to Delete Data -->
-    <Button fx:id="deleteButton" text="Delete Selected Category" onAction="#handleDelete" style="-fx-background-color: #e25555; -fx-text-fill: white;"/>
+    <!-- Buttons to Update and Delete Data -->
+    <HBox spacing="10" alignment="CENTER">
+        <Button fx:id="updateButton" text="Update Selected Description" onAction="#handleUpdate" style="-fx-background-color: #3aafa9; -fx-text-fill: white;"/>
+        <Button fx:id="deleteButton" text="Delete Selected Category" onAction="#handleDelete" style="-fx-background-color: #e25555; -fx-text-fill: white;"/>
+    </HBox>
 
     <Label fx:id="statusLabel" text=""/>
 

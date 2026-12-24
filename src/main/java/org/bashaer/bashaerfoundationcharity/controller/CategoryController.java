@@ -13,6 +13,7 @@ public class CategoryController {
     @FXML private TableColumn<CategoryItem, String> colDesc;
     @FXML private TextField nameField;
     @FXML private TextField descField;
+    @FXML private Button updateButton;
     @FXML private Button deleteButton;
     @FXML private Label statusLabel;
 
@@ -25,8 +26,12 @@ public class CategoryController {
 
         // Delete is only clickable when a non-protected category is selected
         deleteButton.setDisable(true);
-        categoryTable.getSelectionModel().selectedItemProperty().addListener((obs, oldVal, newVal) ->
-                deleteButton.setDisable(newVal == null || newVal.isProtected()));
+        updateButton.setDisable(true);
+        categoryTable.getSelectionModel().selectedItemProperty().addListener((obs, oldVal, newVal) -> {
+            deleteButton.setDisable(newVal == null || newVal.isProtected());
+            updateButton.setDisable(newVal == null);
+            descField.setText(newVal == null ? "" : newVal.getDescription());
+        });
 
         loadTableData();
     }
@@ -48,6 +53,16 @@ public class CategoryController {
             loadTableData(); // Refresh table
         } else {
             statusLabel.setText("Error: Enter a category name.");
+        }
+    }
+
+    @FXML
+    protected void handleUpdate() {
+        CategoryItem selected = categoryTable.getSelectionModel().getSelectedItem();
+        if (selected != null) {
+            CategoryDao.updateDescription(selected.getId(), descField.getText());
+            loadTableData(); // Refresh table
+            statusLabel.setText("Description of " + selected.getName() + " updated.");
         }
     }
 
