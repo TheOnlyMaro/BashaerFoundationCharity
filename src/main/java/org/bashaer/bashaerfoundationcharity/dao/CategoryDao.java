@@ -65,6 +65,19 @@ public class CategoryDao {
         }
     }
 
+    // Only the description, donations and events refer to a category by its name
+    public static void updateDescription(int id, String description) {
+        String sql = "UPDATE donation_categories SET description = ? WHERE id = ?";
+        Connection conn = DatabaseConnection.getInstance().getConnection();
+        try (PreparedStatement pstmt = conn.prepareStatement(sql)) {
+            pstmt.setString(1, description);
+            pstmt.setInt(2, id);
+            pstmt.executeUpdate();
+        } catch (SQLException e) {
+            System.err.println("Failed to update category: " + e.getMessage());
+        }
+    }
+
     // Returns false if the category is protected or still used by a donation or an event
     public static boolean deleteCategory(int id) {
         DonationDao.initializeTables();
