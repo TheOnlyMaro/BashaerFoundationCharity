@@ -16,7 +16,6 @@ import org.bashaer.bashaerfoundationcharity.pattern.proxy.DonationAdminProxy;
 import java.util.Iterator;
 
 public class AdminController {
-    @FXML private PasswordField passwordField;
     @FXML private VBox adminBox;
     @FXML private TableView<Donation> donationTable;
     @FXML private TableColumn<Donation, Integer> idCol;
@@ -31,7 +30,7 @@ public class AdminController {
     @FXML private Label statusLabel;
     @FXML private TextArea logArea;
 
-    private final DonationAdminProxy admin = new DonationAdminProxy();
+    private DonationAdminProxy admin; // comes from the login screen
     private AdminCommand lastCommand;
 
     @FXML
@@ -52,16 +51,13 @@ public class AdminController {
         });
     }
 
-    @FXML
-    protected void handleLogin() {
-        boolean success = admin.login(passwordField.getText());
-        passwordField.clear();
-        adminBox.setDisable(!success);
-        statusLabel.setText(success ? "Logged in as admin." : "Error: Wrong password.");
-        if (success) {
+    public void open(DonationAdminProxy admin) {
+        this.admin = admin;
+        try {
             loadDonations();
-        } else {
-            donationTable.getItems().clear();
+            adminBox.setDisable(false);
+        } catch (SecurityException e) { // the proxy refuses anyone who did not log in as admin
+            statusLabel.setText("Error: " + e.getMessage());
         }
     }
 

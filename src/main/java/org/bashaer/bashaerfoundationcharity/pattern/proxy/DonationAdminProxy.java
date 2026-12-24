@@ -16,6 +16,8 @@ public class DonationAdminProxy implements DonationAdmin {
         return loggedIn;
     }
 
+    public void logout() { loggedIn = false; }
+
     private void checkAccess() {
         if (!loggedIn) {
             throw new SecurityException("Admin login required.");

@@ -6,16 +6,41 @@ import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.TabPane;
 import javafx.stage.Stage;
+import org.bashaer.bashaerfoundationcharity.dao.RoleDao;
+import org.bashaer.bashaerfoundationcharity.model.Role;
+import org.bashaer.bashaerfoundationcharity.pattern.proxy.DonationAdminProxy;
 
 import java.io.IOException;
+import java.util.List;
 
 public class MainDashboardController {
     @FXML
     private TabPane portalTabPane;
+    @FXML
+    private AdminController adminViewController;
+    @FXML
+    private VolunteerController volunteerViewController;
+
+    private DonationAdminProxy admin;
 
     @FXML
     public void initialize() {
         System.out.println("Main Dashboard initialized successfully with multi-role tabs.");
+    }
+
+    // Keeps only the tabs that the role_tabs table gives to this role
+    public void open(Role role, DonationAdminProxy admin) {
+        List<String> tabs = RoleDao.getTabs(role.id());
+        portalTabPane.getTabs().removeIf(tab -> !tabs.contains(tab.getText()));
+        this.admin = admin;
+        adminViewController.open(admin);
+    }
+
+    @FXML
+    protected void handleSwitchRole() throws IOException {
+        admin.logout();
+        volunteerViewController.unsubscribeAll();
+        portalTabPane.getScene().setRoot(FXMLLoader.load(getClass().getResource("/org/bashaer/bashaerfoundationcharity/views/login_view.fxml")));
     }
 
     @FXML
