@@ -66,10 +66,7 @@ public class AdminController {
 
     @FXML
     protected void loadDonations() {
-        categoryCombo.getItems().clear();
-        for (CategoryItem item : CategoryDao.getAllCategories()) {
-            categoryCombo.getItems().add(item.getName());
-        }
+        categoryCombo.getItems().setAll(CategoryDao.getAllCategories().stream().map(CategoryItem::getName).toList());
 
         DonationCollection donations = new DonationCollection(admin.getDonations());
         Iterator<Donation> iterator = pendingOnlyCheckBox.isSelected() ? donations.pendingIterator() : donations.iterator();

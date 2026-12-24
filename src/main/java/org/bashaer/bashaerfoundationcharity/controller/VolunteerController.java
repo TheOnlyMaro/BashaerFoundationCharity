@@ -38,10 +38,7 @@ public class VolunteerController {
     }
 
     public void loadCategories() {
-        subscribeCategoryCombo.getItems().clear();
-        for (CategoryItem item : CategoryDao.getAllCategories()) {
-            subscribeCategoryCombo.getItems().add(item.getName());
-        }
+        subscribeCategoryCombo.getItems().setAll(CategoryDao.getAllCategories().stream().map(CategoryItem::getName).toList());
     }
 
     @FXML
