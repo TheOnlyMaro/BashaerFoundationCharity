@@ -46,6 +46,8 @@ public class CategoryController {
             nameField.clear();
             descField.clear();
             loadTableData(); // Refresh table
+        } else {
+            statusLabel.setText("Error: Enter a category name.");
         }
     }
 
