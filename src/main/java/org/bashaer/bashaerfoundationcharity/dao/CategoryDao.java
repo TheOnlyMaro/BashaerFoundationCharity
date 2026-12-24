@@ -49,13 +49,15 @@ public class CategoryDao {
         return list;
     }
 
-    // Returns false if the name is already taken
+    // Returns false if the name is already taken, "food" and "Food" count as the same name
     public static boolean addCategory(String name, String description) {
-        String sql = "INSERT INTO donation_categories (name, description, status) VALUES (?, ?, 'ACTIVE')";
+        String sql = "INSERT INTO donation_categories (name, description, status) SELECT ?, ?, 'ACTIVE' " +
+                "WHERE NOT EXISTS (SELECT 1 FROM donation_categories WHERE name = ? COLLATE NOCASE)";
         Connection conn = DatabaseConnection.getInstance().getConnection();
         try (PreparedStatement pstmt = conn.prepareStatement(sql)) {
             pstmt.setString(1, name);
             pstmt.setString(2, description);
+            pstmt.setString(3, name);
             return pstmt.executeUpdate() == 1;
         } catch (SQLException e) {
             System.err.println("Failed to add category: " + e.getMessage());
