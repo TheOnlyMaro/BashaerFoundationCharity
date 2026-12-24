@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+
+<VBox spacing="10.0" alignment="CENTER" xmlns:fx="http://javafx.com/fxml"
+      fx:controller="org.bashaer.bashaerfoundationcharity.controller.AttendanceController"
+      style="-fx-padding: 20;">
+
+    <Label text="Event Attendance" style="-fx-font-size: 16px; -fx-font-weight: bold;"/>
+
+    <ComboBox fx:id="eventCombo" promptText="Select Event" prefWidth="300" onShowing="#loadEvents" onAction="#loadAttendees"/>
+    <Label fx:id="countLabel" style="-fx-font-weight: bold; -fx-text-fill: #2b7a78;"/>
+
+    <TableView fx:id="attendeeTable" prefHeight="200">
+        <columns>
+            <TableColumn fx:id="nameCol" text="Name" prefWidth="220"/>
+            <TableColumn fx:id="contactCol" text="Contact" prefWidth="220"/>
+            <TableColumn fx:id="checkInCol" text="Checked In" prefWidth="170"/>
+        </columns>
+    </TableView>
+
+    <Button text="Check In Selected" onAction="#handleCheckIn" style="-fx-background-color: #2b7a78; -fx-text-fill: white;"/>
+
+    <Label fx:id="statusLabel" text=""/>
+</VBox>

@@ -23,6 +23,7 @@ public class EventLifecycle {
     }
 
     public boolean isRegistrationOpen() { return state.isRegistrationOpen(); }
+    public boolean isCheckInOpen() { return state.isCheckInOpen(); }
 
     public String getStatus() { return state.getName(); }
 }

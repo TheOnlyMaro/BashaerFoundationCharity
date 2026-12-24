@@ -9,6 +9,7 @@ public abstract class EventState {
     public EventState cancel() { return refuse("cancel"); }
 
     public boolean isRegistrationOpen() { return false; }
+    public boolean isCheckInOpen() { return false; }
 
     private EventState refuse(String action) {
         throw new IllegalStateException("Cannot " + action + " an event that is " + getName() + ".");
