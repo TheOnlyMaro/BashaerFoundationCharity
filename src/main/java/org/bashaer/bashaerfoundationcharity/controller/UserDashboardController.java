@@ -118,9 +118,11 @@ public class UserDashboardController {
 
             if ("InKind".equals(type)) {
                 desc = itemDescriptionField.getText();
-                try {
-                    qty = Integer.parseInt(quantityField.getText());
-                } catch (NumberFormatException ignored) {}
+                if (desc.isBlank() || !quantityField.getText().matches("[1-9]\\d{0,8}")) {
+                    statusLabel.setText("Error: Enter an item description and a quantity.");
+                    return;
+                }
+                qty = Integer.parseInt(quantityField.getText());
                 coverFee = logisticsFeeCheckBox.isSelected();
             } else {
                 baseAmount = Double.parseDouble(amountField.getText());
