@@ -89,7 +89,7 @@ public class AdminController {
                 statusLabel.setText("Error: Value must be more than 0 and not infinite.");
                 return;
             }
-            run(new UpdateDonationCommand(admin, selected.getId(), amount, categoryCombo.getValue()));
+            run(new UpdateDonationCommand(admin, selected, amount, categoryCombo.getValue()));
         } catch (NumberFormatException e) {
             statusLabel.setText("Error: Value must be a valid number.");
         }
