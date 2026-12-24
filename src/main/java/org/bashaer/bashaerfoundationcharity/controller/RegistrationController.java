@@ -14,6 +14,8 @@ import org.bashaer.bashaerfoundationcharity.pattern.adapter.ChequePaymentAdapter
 import org.bashaer.bashaerfoundationcharity.pattern.adapter.OnlinePaymentAdapter;
 import org.bashaer.bashaerfoundationcharity.pattern.adapter.PaymentProcessor;
 import org.bashaer.bashaerfoundationcharity.pattern.state.EventLifecycle;
+import org.bashaer.bashaerfoundationcharity.pattern.strategy.EmailStrategy;
+import org.bashaer.bashaerfoundationcharity.pattern.strategy.SmsStrategy;
 
 import java.util.Map;
 
@@ -81,6 +83,10 @@ public class RegistrationController {
         String contact = contactField.getText().trim();
         if (event == null || name.isEmpty() || contact.isEmpty()) {
             statusLabel.setText("Error: Select an event and enter your name and contact.");
+            return;
+        }
+        if (!EmailStrategy.isValid(contact) && !SmsStrategy.isValid(contact)) {
+            statusLabel.setText("Error: Enter a valid email or phone number.");
             return;
         }
         if (!new EventLifecycle(event.getStatus()).isRegistrationOpen()) {

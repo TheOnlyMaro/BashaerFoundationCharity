@@ -7,6 +7,8 @@ import javafx.scene.control.*;
 import org.bashaer.bashaerfoundationcharity.dao.EventDao;
 import org.bashaer.bashaerfoundationcharity.dao.VolunteerDao;
 import org.bashaer.bashaerfoundationcharity.model.Volunteer;
+import org.bashaer.bashaerfoundationcharity.pattern.strategy.EmailStrategy;
+import org.bashaer.bashaerfoundationcharity.pattern.strategy.SmsStrategy;
 
 public class VolunteerManagementController {
     @FXML private TableView<Volunteer> volunteerTable;
@@ -52,7 +54,12 @@ public class VolunteerManagementController {
             statusLabel.setText("Error: Enter the volunteer's name.");
             return;
         }
-        VolunteerDao.addVolunteer(nameField.getText().trim(), contactField.getText(),
+        String contact = contactField.getText().trim();
+        if (!EmailStrategy.isValid(contact) && !SmsStrategy.isValid(contact)) {
+            statusLabel.setText("Error: Enter a valid email or phone number.");
+            return;
+        }
+        VolunteerDao.addVolunteer(nameField.getText().trim(), contact,
                 skillsField.getText(), availabilityField.getText());
         nameField.clear();
         contactField.clear();

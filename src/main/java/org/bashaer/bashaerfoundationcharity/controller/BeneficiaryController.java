@@ -6,6 +6,8 @@ import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import org.bashaer.bashaerfoundationcharity.dao.BeneficiaryDao;
 import org.bashaer.bashaerfoundationcharity.model.Beneficiary;
+import org.bashaer.bashaerfoundationcharity.pattern.strategy.EmailStrategy;
+import org.bashaer.bashaerfoundationcharity.pattern.strategy.SmsStrategy;
 
 import java.util.List;
 
@@ -53,7 +55,12 @@ public class BeneficiaryController {
             statusLabel.setText("Error: Enter the beneficiary's name.");
             return;
         }
-        BeneficiaryDao.addBeneficiary(nameField.getText().trim(), contactField.getText(), needsField.getText());
+        String contact = contactField.getText().trim();
+        if (!EmailStrategy.isValid(contact) && !SmsStrategy.isValid(contact)) {
+            statusLabel.setText("Error: Enter a valid email or phone number.");
+            return;
+        }
+        BeneficiaryDao.addBeneficiary(nameField.getText().trim(), contact, needsField.getText());
         nameField.clear();
         contactField.clear();
         needsField.clear();
