@@ -126,6 +126,7 @@ public class UserDashboardController {
                 coverFee = logisticsFeeCheckBox.isSelected();
             } else {
                 baseAmount = Double.parseDouble(amountField.getText());
+                if (Double.isInfinite(baseAmount)) throw new NumberFormatException();
                 coverFee = processingFeeCheckBox.isSelected();
                 processor = "Cheque".equals(paymentMethodCombo.getValue()) ? new ChequePaymentAdapter() : new OnlinePaymentAdapter();
             }

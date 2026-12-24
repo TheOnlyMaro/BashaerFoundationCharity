@@ -88,8 +88,8 @@ public class AdminController {
         }
         try {
             double amount = Double.parseDouble(amountField.getText());
-            if (!(amount > 0)) {
-                statusLabel.setText("Error: Value must be more than 0.");
+            if (!(amount > 0) || Double.isInfinite(amount)) {
+                statusLabel.setText("Error: Value must be more than 0 and not infinite.");
                 return;
             }
             run(new UpdateDonationCommand(admin, selected.getId(), amount, categoryCombo.getValue()));
