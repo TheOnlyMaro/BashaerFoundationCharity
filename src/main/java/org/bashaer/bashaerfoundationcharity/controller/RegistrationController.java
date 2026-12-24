@@ -28,6 +28,7 @@ public class RegistrationController {
     @FXML private ComboBox<TicketType> ticketTypeCombo;
     @FXML private ComboBox<String> paymentMethodCombo;
     @FXML private TextField paymentDetailsField;
+    @FXML private Button cancelButton;
     @FXML private Label countLabel;
     @FXML private Label statusLabel;
 
@@ -42,6 +43,11 @@ public class RegistrationController {
         paymentMethodCombo.getItems().addAll("Online", "Cheque");
         paymentMethodCombo.getSelectionModel().selectFirst();
         loadEvents();
+    }
+
+    public void allowCancel(boolean allowed) {
+        cancelButton.setVisible(allowed);
+        cancelButton.setManaged(allowed); // no empty gap when hidden
     }
 
     // Reloads the events with their current status and keeps the selected one

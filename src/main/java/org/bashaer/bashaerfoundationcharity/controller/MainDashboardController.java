@@ -20,6 +20,8 @@ public class MainDashboardController {
     private AdminController adminViewController;
     @FXML
     private VolunteerController volunteerViewController;
+    @FXML
+    private RegistrationController registrationViewController;
 
     private DonationAdminProxy admin;
 
@@ -32,6 +34,7 @@ public class MainDashboardController {
     public void open(Role role, DonationAdminProxy admin) {
         List<String> tabs = RoleDao.getTabs(role.id());
         portalTabPane.getTabs().removeIf(tab -> !tabs.contains(tab.getText()));
+        registrationViewController.allowCancel(role.needsPassword()); // only for admins
         this.admin = admin;
         adminViewController.open(admin);
     }
