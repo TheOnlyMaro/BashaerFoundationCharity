@@ -37,7 +37,9 @@ public class VolunteerController {
     }
 
     private void loadEvents() {
+        int selected = subscribeEventCombo.getSelectionModel().getSelectedIndex();
         subscribeEventCombo.getItems().setAll(EventDao.getAllEvents());
+        subscribeEventCombo.getSelectionModel().select(selected); // same event with its current status
     }
 
     public void loadCategories() {
@@ -62,6 +64,7 @@ public class VolunteerController {
 
     @FXML
     protected void handleSubscribeEvent() {
+        loadEvents();
         String name = volunteerNameField.getText();
         EventDao.EventRecord event = subscribeEventCombo.getValue();
 
