@@ -6,8 +6,11 @@ import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.TabPane;
 import javafx.stage.Stage;
+import org.bashaer.bashaerfoundationcharity.dao.RoleDao;
+import org.bashaer.bashaerfoundationcharity.model.Role;
 
 import java.io.IOException;
+import java.util.List;
 
 public class MainDashboardController {
     @FXML
@@ -16,6 +19,12 @@ public class MainDashboardController {
     @FXML
     public void initialize() {
         System.out.println("Main Dashboard initialized successfully with multi-role tabs.");
+    }
+
+    // Keeps only the tabs that the role_tabs table gives to this role
+    public void open(Role role) {
+        List<String> tabs = RoleDao.getTabs(role.id());
+        portalTabPane.getTabs().removeIf(tab -> !tabs.contains(tab.getText()));
     }
 
     @FXML
