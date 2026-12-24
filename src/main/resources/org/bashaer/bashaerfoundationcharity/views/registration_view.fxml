@@ -14,8 +14,9 @@
 
     <TableView fx:id="registrationTable" prefHeight="200">
         <columns>
-            <TableColumn fx:id="nameCol" text="Name" prefWidth="250"/>
-            <TableColumn fx:id="contactCol" text="Contact" prefWidth="250"/>
+            <TableColumn fx:id="nameCol" text="Name" prefWidth="190"/>
+            <TableColumn fx:id="contactCol" text="Contact" prefWidth="220"/>
+            <TableColumn fx:id="ticketCol" text="Ticket" prefWidth="220"/>
         </columns>
     </TableView>
 
@@ -24,6 +25,14 @@
         <TextField fx:id="contactField" promptText="Email or phone"/>
         <Button text="Register" onAction="#handleRegister" style="-fx-background-color: #2b7a78; -fx-text-fill: white;"/>
         <Button text="Cancel Selected" onAction="#handleCancel"/>
+    </HBox>
+
+    <!-- Ticket for the Selected Registration -->
+    <HBox spacing="10" alignment="CENTER">
+        <ComboBox fx:id="ticketTypeCombo" promptText="Ticket Type" prefWidth="150"/>
+        <ComboBox fx:id="paymentMethodCombo" prefWidth="100"/>
+        <TextField fx:id="paymentDetailsField" promptText="Card or cheque number" prefWidth="180"/>
+        <Button text="Get Ticket" onAction="#handleBuyTicket" style="-fx-background-color: #3aafa9; -fx-text-fill: white;"/>
     </HBox>
 
     <Label fx:id="statusLabel" text=""/>
