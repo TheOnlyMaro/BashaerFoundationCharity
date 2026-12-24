@@ -32,6 +32,7 @@ public class AdminController {
     @FXML private TextArea logArea;
 
     private final DonationAdminProxy admin = new DonationAdminProxy();
+    private AdminCommand lastCommand;
 
     @FXML
     public void initialize() {
@@ -105,8 +106,21 @@ public class AdminController {
         run(new DeleteDonationCommand(admin, selected.getId()));
     }
 
+    @FXML
+    protected void handleUndo() {
+        if (lastCommand == null || !lastCommand.undo()) {
+            statusLabel.setText("Error: There is no update to undo.");
+            return;
+        }
+        logArea.appendText("Undone: " + lastCommand.getDescription() + "\n");
+        statusLabel.setText("Last update undone.");
+        lastCommand = null;
+        loadDonations();
+    }
+
     private void run(AdminCommand command) {
         command.execute();
+        lastCommand = command;
         logArea.appendText(command.getDescription() + "\n");
         statusLabel.setText("Done.");
         loadDonations();
