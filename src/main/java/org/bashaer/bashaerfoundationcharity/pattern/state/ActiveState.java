@@ -12,4 +12,7 @@ public class ActiveState extends EventState {
 
     @Override
     public boolean isRegistrationOpen() { return true; }
+
+    @Override
+    public boolean isCheckInOpen() { return true; }
 }
